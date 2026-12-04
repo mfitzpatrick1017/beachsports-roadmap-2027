@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeachSports 2027 Marketing Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..900;1,9..144,600..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF7F2; --white:#FFFFFF; --ink:#1A1A1A; --muted:#5d5a55;
+  --blue:#10B48A; --yellow:#FBAC2B; --coral:#F37730; --lime:#FF1E42; --lav:#C084FC;
+  --shadow:4px 4px 0 #1A1A1A; --shadow-sm:3px 3px 0 #1A1A1A;
+  --head:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Plus Jakarta Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1260px;margin:0 auto;padding:30px 22px 64px}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.eyebrow{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-family:var(--head);font-weight:850;font-size:clamp(34px,5.4vw,60px);line-height:1;letter-spacing:-.025em;margin:6px 0 0}
+h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 62%,var(--yellow) 62% 92%,transparent 92%);padding:0 4px}
+.sub{color:var(--muted);font-size:14px;margin-top:10px;max-width:60ch}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:var(--white);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:800;box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.coral{background:var(--coral)}
+.btn:focus-visible,.pill:focus-visible,.tab:focus-visible,.tile:focus-visible,.card:focus-visible,.mrow:focus-visible,.tl li button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* hero strip */
+.hero{display:grid;gap:16px;grid-template-columns:1fr;margin-bottom:26px;align-items:start}
+@media(min-width:1000px){.hero{grid-template-columns:2.35fr 1fr}}
+.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+.tile{--bg:var(--yellow);--fg:var(--ink);text-align:left;border:2px solid var(--ink);border-radius:18px;background:var(--bg);color:var(--fg);padding:16px 16px 14px;box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;gap:2px;min-height:152px}
+.tile:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.tile .lbl{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.tile .dt{font-family:var(--head);font-weight:850;font-size:42px;line-height:1;letter-spacing:-.03em;margin-top:auto}
+.tile .cd{font-size:13px;font-weight:700;margin-top:6px}
+.tile.big{box-shadow:6px 6px 0 var(--ink)}
+.signoff{border:2px solid var(--ink);border-radius:18px;background:var(--white);box-shadow:var(--shadow);padding:16px}
+.signoff .eyebrow{display:flex;justify-content:space-between;align-items:center}
+.count{font-family:var(--head);font-weight:900;font-size:56px;line-height:1;letter-spacing:-.04em;margin:6px 0 2px}
+.count small{font-family:var(--body);font-size:14px;font-weight:700;letter-spacing:0;margin-left:8px}
+.signoff ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.signoff li button{width:100%;text-align:left;background:var(--cream);border:2px solid var(--ink);border-radius:12px;padding:7px 10px;display:flex;gap:10px;align-items:baseline;font-size:13px}
+.signoff li button:hover{background:var(--yellow)}
+.signoff .d{font-weight:800;min-width:50px}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{--c:var(--blue);--t:var(--ink);display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--c);color:var(--t);border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:800;box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s}
+.pill:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.pill[aria-pressed="false"]{background:var(--white);color:var(--muted);box-shadow:none;border-style:dashed;border-color:#8b877f}
+.pill[aria-pressed="false"]:hover{transform:none;box-shadow:none}
+.pill .dot{width:11px;height:11px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+.pill.soon{background:var(--white);color:#8b877f;border-style:dashed;border-color:#b9b4aa;box-shadow:none;cursor:default}
+.pill.soon:hover{transform:none;box-shadow:none}
+.pill.soon .dot{background:var(--c);opacity:.7;border-color:#8b877f}
+.pill small{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.opts label{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700;cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:var(--ink)}
+
+/* tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px 8px;scrollbar-width:thin}
+.tab{white-space:nowrap;border:2px solid var(--ink);background:var(--white);border-radius:12px;padding:8px 16px;font-weight:800;font-size:14px}
+.tab:hover{background:var(--yellow)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--blue)}
+.tab small{font-weight:700;opacity:.7;margin-left:6px}
+.note-line{font-size:13px;color:var(--muted);margin:0 0 18px}
+.note-line b{color:var(--ink)}
+
+/* all months */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.mcol{background:var(--white);border:2px solid var(--ink);border-radius:18px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:8px}
+.mcol h3{margin:0 0 4px;font-family:var(--head);font-weight:850;font-size:24px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mcol h3 button{border:2px solid var(--ink);background:var(--cream);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;font-family:var(--body);letter-spacing:0}
+.mcol h3 button:hover{background:var(--yellow)}
+.mrow{--c:var(--blue);display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:7px 8px 7px 12px;position:relative}
+.mrow:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:5px;background:var(--c);border:1.5px solid var(--ink)}
+.mrow:hover{background:var(--cream)}
+.mrow .d{font-weight:800;font-size:12.5px;min-width:46px}
+.mrow .t{font-size:13.5px;font-weight:500}
+.mrow.done .t{text-decoration:line-through;color:var(--muted)}
+.more{font-size:12.5px;font-weight:700;color:var(--muted);padding:2px 6px}
+
+/* month cards */
+.week{margin-bottom:28px}
+.week h4{margin:0 0 12px;font-family:var(--head);font-weight:800;font-size:19px;display:flex;align-items:center;gap:12px}
+.week h4:after{content:"";flex:1;height:2px;background:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{--c:var(--blue);background:var(--white);border:2px solid var(--ink);border-radius:16px;box-shadow:var(--shadow);padding:14px 15px;display:flex;gap:12px;cursor:pointer;transition:transform .12s,box-shadow .12s;outline:none}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.card.done{background:#f1eee8}
+.card.done .title{text-decoration:line-through;color:var(--muted)}
+.card input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:2px solid var(--ink);border-radius:7px;background:#fff;flex:none;margin-top:1px;cursor:pointer;display:grid;place-content:center}
+.card input[type=checkbox]:checked{background:var(--blue)}
+.card input[type=checkbox]:checked:after{content:"✓";font-weight:900;font-size:15px;line-height:1}
+.card .body{flex:1;min-width:0}
+.card .date{font-size:12.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.card .title{font-size:15.5px;font-weight:700;line-height:1.35;margin:3px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11.5px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;background:var(--cream);white-space:nowrap}
+.tag.track{background:var(--c)}
+.tag.track.blue{color:#fff}
+.tag.tommy{background:var(--coral)}
+.tag.assumed{background:var(--white);border-style:dashed}
+.tag.st-In-Progress{background:var(--lav)}
+.tag.st-Live{background:var(--blue)}
+.tag.st-Needs-Tommy-Sign-Off{background:var(--coral)}
+.tag.st-Done{background:var(--blue)}
+.empty-state{padding:44px;text-align:center;font-weight:700;background:var(--white);border:2px dashed var(--ink);border-radius:18px}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(26,26,26,.45);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--cream);z-index:50;transform:translateX(104%);transition:transform .25s ease;border-left:2px solid var(--ink);box-shadow:-6px 0 0 var(--ink);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer header{padding:20px 22px 16px;border-bottom:2px solid var(--ink);background:var(--c,var(--yellow))}
+.drawer header.blue{color:#fff}
+.drawer .x{float:right;border:2px solid var(--ink);background:var(--white);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;font-weight:800}
+.drawer h2{margin:10px 0 0;font-family:var(--head);font-weight:850;font-size:24px;line-height:1.15;letter-spacing:-.015em;padding-right:40px}
+.drawer .scroll{padding:18px 22px 28px;overflow:auto;display:grid;gap:16px}
+.field label.l{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px}
+.field input[type=date],.field input[type=text],.field select,.field textarea{width:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;font:inherit;font-size:14.5px;background:var(--white);color:var(--ink)}
+.field textarea{min-height:92px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--blue);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lead{background:var(--white);border:2px solid var(--ink);border-radius:12px;padding:11px 13px;font-size:14px;box-shadow:var(--shadow-sm)}
+.approval{display:flex;gap:10px;align-items:center;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;background:var(--white);font-weight:700;font-size:14px}
+.approval input{width:20px;height:20px;accent-color:var(--coral)}
+.approval.on{background:var(--coral);box-shadow:var(--shadow-sm)}
+.note{font-size:12.5px;color:var(--muted)}
+
+/* modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal.open{display:flex}
+.modal .bg{position:absolute;inset:0;background:rgba(26,26,26,.55)}
+.modal .box{position:relative;background:var(--cream);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);border-radius:20px;width:min(780px,100%);max-height:90vh;display:flex;flex-direction:column}
+.modal .box header{padding:16px 20px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center;background:var(--yellow);border-radius:18px 18px 0 0}
+.modal h2{margin:0;font-family:var(--head);font-weight:850;font-size:22px}
+.modal .inner{padding:16px 20px 20px;overflow:auto;display:grid;gap:12px}
+.modal textarea{width:100%;min-height:250px;border:2px solid var(--ink);border-radius:12px;padding:12px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:var(--white)}
+.mtabs{display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80;border:2px solid var(--ink)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.footer{margin-top:36px;border-top:2px solid var(--ink);padding-top:16px;font-size:13px;color:var(--muted);font-weight:500}
+@media print{.controls,.actions,.tabs,.drawer,.overlay{display:none!important}body{background:#fff}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">BeachSports · Marketing roadmap</div>
+      <h1>Dec 2026 <em>to</em> Summer 2027</h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="btnExport">Export updated data</button>
+      <button class="btn coral" id="btnReset">Reset my edits</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Key dates">
+    <div class="tiles" id="tiles"></div>
+    <aside class="signoff" aria-label="Needs Tommy's sign-off">
+      <div class="eyebrow"><span>Needs Tommy's sign-off</span></div>
+      <div class="count" id="tommyCount">0</div>
+      <ul id="tommyList"></ul>
+    </aside>
+  </section>
+
+  <section class="controls" aria-label="Filters">
+    <div class="pills" id="pills" role="group" aria-label="Tracks"></div>
+    <div class="opts"><label><input type="checkbox" id="hideDone"> Hide completed</label></div>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Months"></nav>
+  <p class="note-line" id="legend"></p>
+  <main id="main"></main>
+  <div class="footer" id="footer"></div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Task details"></aside>
+
+<div class="modal" id="modal" role="dialog" aria-label="Export">
+  <div class="bg" id="modalBg"></div>
+  <div class="box">
+    <header><h2>Export updated data</h2><button class="btn" id="modalClose">Close</button></header>
+    <div class="inner">
+      <div class="mtabs">
+        <button class="btn primary" id="mtSummary">Summary of changes</button>
+        <button class="btn" id="mtJson">Full JSON</button>
+      </div>
+      <p class="note" id="modalNote"></p>
+      <textarea id="modalText" readonly></textarea>
+      <div class="actions">
+        <button class="btn primary" id="copyBtn">Copy</button>
+        <button class="btn" id="dlBtn">Download JSON file</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- ===================== ROADMAP DATA (edit here, or paste back to Claude) ===================== -->
+<script id="roadmap-data" type="application/json">
+{
+  "meta": {
+    "title": "BeachSports 2027 Marketing Roadmap",
+    "version": 1,
+    "notes": [
+      "Tracks 1 and 2 are locked: Registration & Approvals, Partnerships & Community, plus the events we agreed in Track 2.",
+      "Paid Ads, Email & Local SEO and Organic Social are not built yet.",
+      "assumed = a date or lead time is an assumption to confirm."
+    ],
+    "rhythm": "Always on: 3 posts a week (Mon / Wed / Fri). Monday plan 9:00. Friday check 2:00 PM (move Jan 1 to Jan 4). Monthly review on the last Friday."
+  },
+  "tracks": [
+    {
+      "id": "reg",
+      "name": "Registration & Approvals",
+      "color": "#10B48A"
+    },
+    {
+      "id": "partner",
+      "name": "Partnerships & Community",
+      "color": "#FBAC2B"
+    },
+    {
+      "id": "events",
+      "name": "Live Events & Expos",
+      "color": "#F37730"
+    },
+    {
+      "id": "paid",
+      "name": "Paid Ads",
+      "color": "#FF1E42"
+    },
+    {
+      "id": "email",
+      "name": "Email & Local SEO",
+      "color": "#C084FC"
+    },
+    {
+      "id": "social",
+      "name": "Organic Social",
+      "color": "#F9A8D4"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "P01",
+      "track": "partner",
+      "date": "2026-12-07",
+      "title": "Send Tommy one page: Mickey's scope, partner criteria, give-back range, Spyder pitch brief",
+      "owner": "Macy",
+      "lead": "Gating item: nothing with a dollar figure goes to partners until Tommy approves. Mickey's prep checklist also needs his thumbs-up on scope before Dec 8.",
+      "tommy": true,
+      "status": "Not Started",
+      "notes": "",
+      "key": true
+    },
+    {
+      "id": "P02",
+      "track": "partner",
+      "date": "2026-12-07",
+      "title": "Ask Local Anchor's rep: what's in the package, renewal date, deadlines",
+      "owner": "Macy",
+      "lead": "Open since Nov 5.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "R01",
+      "track": "reg",
+      "date": "2026-12-07",
+      "title": "Email City of Hermosa: Jan 1 launch, their open date, link and reporting",
+      "owner": "Macy",
+      "lead": "Hermosa replies slowly. Nudge Dec 11, phone Dec 15, hard deadline Dec 18.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "P03",
+      "track": "partner",
+      "date": "2026-12-08",
+      "title": "Mickey's meeting with Mickey",
+      "owner": "Macy + Jenn",
+      "lead": "Use the agenda on the Partnerships Hub. Goal: lock co-launch deliverables.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "anchor": true,
+      "label": "Mickey's meeting",
+      "key": true
+    },
+    {
+      "id": "E01",
+      "track": "events",
+      "date": "2026-12-09",
+      "title": "Clean-out merch pop-up (noon–4 PM)",
+      "owner": "Macy",
+      "lead": "Two days. Rachael is on the invite. Signage, promotion and any permit are still open questions.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "end": "2026-12-10",
+      "key": true
+    },
+    {
+      "id": "P04",
+      "track": "partner",
+      "date": "2026-12-09",
+      "title": "Written recap to Mickey: co-launch deliverables, owners, dates",
+      "owner": "Macy",
+      "lead": "Same day as the merch pop-up (noon–4 PM), so send it in the morning.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "P05",
+      "track": "partner",
+      "date": "2026-12-11",
+      "title": "Tommy signs off on PTA / league give-back criteria",
+      "owner": "Tommy",
+      "lead": "Required before any PTA or league outreach.",
+      "tommy": true,
+      "status": "Not Started",
+      "notes": "",
+      "key": true
+    },
+    {
+      "id": "P06",
+      "track": "partner",
+      "date": "2026-12-11",
+      "title": "Hermosa link confirmed for the Hermosa Valley View PTO ask",
+      "owner": "Macy",
+      "lead": "Needed before outreach to Hermosa partners.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "R02",
+      "track": "reg",
+      "date": "2026-12-11",
+      "title": "Hermosa nudge #1 if no reply",
+      "owner": "Macy",
+      "lead": "",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "E02",
+      "track": "events",
+      "date": "2026-12-12",
+      "title": "South Bay Surf Series first contest (BeachSports commercials on the live-stream)",
+      "owner": "Macy",
+      "lead": "Commercials go through Blackline if Tommy approves. Existing videos are the backup.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "key": true
+    },
+    {
+      "id": "P07",
+      "track": "partner",
+      "date": "2026-12-14",
+      "title": "Tommy approves Mickey's deliverables + the Spyder pitch",
+      "owner": "Tommy",
+      "lead": "",
+      "tommy": true,
+      "status": "Not Started",
+      "notes": "",
+      "key": true
+    },
+    {
+      "id": "P08",
+      "track": "partner",
+      "date": "2026-12-14",
+      "title": "Submit PeachJar flyer to districts",
+      "owner": "Macy",
+      "lead": "Confirm each district's approval lead time so it lands after winter break. Copy says registration opens Jan 1.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "assumed": true
+    },
+    {
+      "id": "P09",
+      "track": "partner",
+      "date": "2026-12-14",
+      "title": "First outreach wave: PTAs + youth leagues",
+      "owner": "Macy",
+      "lead": "Manhattan Beach PTA council, Redondo Council of PTAs, Hermosa Valley View PTO, AYSO Region 18, Redondo Little League. Ask for a newsletter share the week of Jan 4–8. PTAs go quiet over winter break, so land before Dec 18.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "end": "2026-12-18",
+      "key": true
+    },
+    {
+      "id": "E03",
+      "track": "events",
+      "date": "2026-12-15",
+      "title": "Ask Tommy for the 2027 SBBC contest schedule",
+      "owner": "Macy",
+      "lead": "Tommy runs the SBBC website. Needed to place contests and avoid the Kickoff Night date.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "P10",
+      "track": "partner",
+      "date": "2026-12-15",
+      "title": "PITCH DICKEY (SPYDER) in person, Redondo shop",
+      "owner": "Macy",
+      "lead": "After Tommy's OK on Dec 14. Lead with the Jan 1–31 wetsuit perk; mention the Summer Kickoff Night as a later idea. Tommy said QR codes and cards alone won't do much.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "key": true
+    },
+    {
+      "id": "R03",
+      "track": "reg",
+      "date": "2026-12-15",
+      "title": "Hermosa nudge #2 by phone",
+      "owner": "Macy",
+      "lead": "",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "P11",
+      "track": "partner",
+      "date": "2026-12-18",
+      "title": "Spyder decision. If no yes, hold the perk and start ~Jan 11.",
+      "owner": "Macy",
+      "lead": "Don't promise the perk in the launch email unless Spyder has said yes.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "key": true
+    },
+    {
+      "id": "P12",
+      "track": "partner",
+      "date": "2026-12-18",
+      "title": "Mickey's launch assets delivered (graphic, caption, counter QR)",
+      "owner": "Macy",
+      "lead": "",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "P13",
+      "track": "partner",
+      "date": "2026-12-18",
+      "title": "Define the Sleepy Seal ask",
+      "owner": "Macy",
+      "lead": "Marked 'Agreed' (Redondo). Scope still to define.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "R04",
+      "track": "reg",
+      "date": "2026-12-18",
+      "title": "Hermosa registration link + open date confirmed (hard deadline)",
+      "owner": "Macy",
+      "lead": "12 days of buffer before the Dec 30 pre-flight.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "key": true
+    },
+    {
+      "id": "R05",
+      "track": "reg",
+      "date": "2026-12-18",
+      "title": "Summer 2027 sessions and prices live in the admin app",
+      "owner": "Jenn",
+      "lead": "Tommy approves pricing. Session setup is not Macy's job; she needs a yes that it is live. Date is an assumption.",
+      "tommy": true,
+      "status": "Not Started",
+      "notes": "",
+      "assumed": true,
+      "key": true
+    },
+    {
+      "id": "R06",
+      "track": "reg",
+      "date": "2026-12-18",
+      "title": "December review: what worked, what to cut, what to change",
+      "owner": "Macy",
+      "lead": "45 min. Check partner pipeline and launch readiness.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "P14",
+      "track": "partner",
+      "date": "2026-12-21",
+      "title": "Holiday pause for partner follow-ups",
+      "owner": "Macy",
+      "lead": "Only the Spyder asset kit goes out (Dec 22). Break camps Dec 21–23 and 28–30.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "end": "2027-01-03"
+    },
+    {
+      "id": "R07",
+      "track": "reg",
+      "date": "2026-12-21",
+      "title": "Break camps Dec 21–23",
+      "owner": "Jenn",
+      "lead": "Bandwidth is tight this week. No builds. Shoot content (see Social).",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "end": "2026-12-23"
+    },
+    {
+      "id": "P15",
+      "track": "partner",
+      "date": "2026-12-22",
+      "title": "Spyder asset kit sent (card, graphic, staff cheat sheet)",
+      "owner": "Macy",
+      "lead": "",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "R08",
+      "track": "reg",
+      "date": "2026-12-28",
+      "title": "Break camps Dec 28–30 + re-check the Hermosa link",
+      "owner": "Jenn",
+      "lead": "Re-check, not a new ask: confirm the City link is still correct.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "end": "2026-12-30"
+    },
+    {
+      "id": "P16",
+      "track": "partner",
+      "date": "2026-12-30",
+      "title": "Mickey's + Spyder staff briefed; their launch posts scheduled",
+      "owner": "Macy",
+      "lead": "",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "R09",
+      "track": "reg",
+      "date": "2026-12-30",
+      "title": "Pre-flight: test registration end to end, test emails, check every link incl. Hermosa",
+      "owner": "Macy",
+      "lead": "Fix window is Dec 30–31.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "key": true
+    },
+    {
+      "id": "R10",
+      "track": "reg",
+      "date": "2026-12-31",
+      "title": "Final go / no-go with Tommy",
+      "owner": "Tommy + Macy",
+      "lead": "Tommy gives the final green light on launch.",
+      "tommy": true,
+      "status": "Not Started",
+      "notes": "",
+      "key": true
+    },
+    {
+      "id": "P17",
+      "track": "partner",
+      "date": "2027-01-01",
+      "title": "Joint Mickey's launch post; Spyder wetsuit perk goes live (Jan 1–31)",
+      "owner": "Macy",
+      "lead": "",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "key": true
+    },
+    {
+      "id": "R11",
+      "track": "reg",
+      "date": "2027-01-01",
+      "title": "REGISTRATION LAUNCH, 9:00 AM",
+      "owner": "Macy",
+      "lead": "8:30 verify registration + Hermosa link are live. 9:00 launch email. 9:15 social. Jan 1 is a holiday: confirm who answers parent questions and whether City of Hermosa staff are reachable.",
+      "tommy": true,
+      "status": "Not Started",
+      "notes": "",
+      "anchor": true,
+      "label": "Registration launch",
+      "key": true
+    },
+    {
+      "id": "P18",
+      "track": "partner",
+      "date": "2027-01-04",
+      "title": "Resume follow-ups (day 5 / 12 / 19) + first partner click check",
+      "owner": "Macy",
+      "lead": "PTA newsletter shares expected the week of Jan 4–8.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "R12",
+      "track": "reg",
+      "date": "2027-01-04",
+      "title": "First results check: registrations, clicks, broken links",
+      "owner": "Macy",
+      "lead": "Move the recurring Friday check from Jan 1 to Mon Jan 4.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "P19",
+      "track": "partner",
+      "date": "2027-01-11",
+      "title": "Local Anchor: confirm 2027 summer camp guide listing + Camp Fair dates",
+      "owner": "Macy",
+      "lead": "Already on your calendar.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "E04",
+      "track": "events",
+      "date": "2027-01-15",
+      "title": "Apply for Camp Fair booths (placeholder) + choose which SBBC contests to attend",
+      "owner": "Macy",
+      "lead": "Exact Camp Fair dates and deadlines still to be pulled from Local Anchor.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "assumed": true,
+      "key": true
+    },
+    {
+      "id": "P20",
+      "track": "partner",
+      "date": "2027-01-15",
+      "title": "Sleepy Seal meeting",
+      "owner": "Macy",
+      "lead": "",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "R13",
+      "track": "reg",
+      "date": "2027-01-18",
+      "title": "MLK Day camp (Hermosa Holiday Skate)",
+      "owner": "Jenn",
+      "lead": "Confirm which other programs run.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "P21",
+      "track": "partner",
+      "date": "2027-01-29",
+      "title": "Mon–Thu camp lunch vendors locked",
+      "owner": "Macy",
+      "lead": "Pizza Fridays already decided.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "R14",
+      "track": "reg",
+      "date": "2027-01-29",
+      "title": "January review",
+      "owner": "Macy",
+      "lead": "45 min. Email by segment, Search by program, partner pipeline.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "E05",
+      "track": "events",
+      "date": "2027-02-01",
+      "title": "Tommy signs off on Camp Fair + SBBC spend",
+      "owner": "Tommy",
+      "lead": "",
+      "tommy": true,
+      "status": "Not Started",
+      "notes": "",
+      "assumed": true,
+      "key": true
+    },
+    {
+      "id": "R15",
+      "track": "reg",
+      "date": "2027-02-15",
+      "title": "Presidents' Week camps Feb 15–19",
+      "owner": "Jenn",
+      "lead": "Confirm whether Manhattan beach camps also run.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "end": "2027-02-19"
+    },
+    {
+      "id": "E08",
+      "track": "events",
+      "date": "2027-02-26",
+      "title": "Decide: Fiesta Hermosa / Hometown Fair only if there is a real collab",
+      "owner": "Macy",
+      "lead": "Passive booth rentals are off the table. Revisit only if a partner offers an interactive activation.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "R16",
+      "track": "reg",
+      "date": "2027-02-26",
+      "title": "February review + go / no-go on March spend",
+      "owner": "Macy + Tommy",
+      "lead": "Which partners produced registrations? Decide on collab-only events and parked brands.",
+      "tommy": true,
+      "status": "Not Started",
+      "notes": "",
+      "key": true
+    },
+    {
+      "id": "P22",
+      "track": "partner",
+      "date": "2027-03-01",
+      "title": "Lock the Summer Kickoff Night date with Spyder in writing",
+      "owner": "Macy",
+      "lead": "About 10 weeks out. Check SBBC and Spyder Fest dates first.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "key": true
+    },
+    {
+      "id": "P23",
+      "track": "partner",
+      "date": "2027-03-01",
+      "title": "Revisit parked brands: Sun Bum, YETI, Zinka, Beach Pass",
+      "owner": "Macy",
+      "lead": "Parked until after the Feb 26 review.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "assumed": true
+    },
+    {
+      "id": "E09",
+      "track": "events",
+      "date": "2027-03-06",
+      "title": "Local Anchor Camp Fair: Manhattan / El Segundo (placeholder)",
+      "owner": "Macy",
+      "lead": "2026 version was Sat Mar 7. Follow up on every sign-up within 3 days.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "assumed": true,
+      "key": true
+    },
+    {
+      "id": "E10",
+      "track": "events",
+      "date": "2027-03-15",
+      "title": "Tommy approves Summer Kickoff Night spend",
+      "owner": "Tommy",
+      "lead": "",
+      "tommy": true,
+      "status": "Not Started",
+      "notes": "",
+      "assumed": true,
+      "key": true
+    },
+    {
+      "id": "E11",
+      "track": "events",
+      "date": "2027-03-21",
+      "title": "Local Anchor Camp Fair: Redondo (placeholder)",
+      "owner": "Macy",
+      "lead": "2026 version was Sun Mar 22. Redondo is a lighter beach, so this one matters.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "assumed": true,
+      "key": true
+    },
+    {
+      "id": "R17",
+      "track": "reg",
+      "date": "2027-03-26",
+      "title": "March review",
+      "owner": "Macy",
+      "lead": "Which tabling events and partners produced registrations? Decide the April light-weeks push.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "R18",
+      "track": "reg",
+      "date": "2027-04-05",
+      "title": "Spring break camps Apr 5–9 (unconfirmed)",
+      "owner": "Jenn",
+      "lead": "Not posted on the site yet. Verify with each district; post by Mar 1 so the Mar 4 email can announce it.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "end": "2027-04-09",
+      "assumed": true
+    },
+    {
+      "id": "E12",
+      "track": "events",
+      "date": "2027-04-12",
+      "title": "Announce the Summer Kickoff Night",
+      "owner": "Macy",
+      "lead": "",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "E13",
+      "track": "events",
+      "date": "2027-04-24",
+      "title": "Local Anchor Camp Fair: April (placeholder)",
+      "owner": "Macy",
+      "lead": "2026 version was Sat Apr 25.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "assumed": true
+    },
+    {
+      "id": "R19",
+      "track": "reg",
+      "date": "2027-04-30",
+      "title": "April review",
+      "owner": "Macy",
+      "lead": "",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "E14",
+      "track": "events",
+      "date": "2027-05-14",
+      "title": "SUMMER KICKOFF NIGHT at Spyder Redondo, 5–7 PM",
+      "owner": "Macy + Jenn",
+      "lead": "Alternates: Sat May 15 or Fri May 21. Five weeks before camp so kids can get wetsuits and remaining spots can fill. Check SBBC / Spyder Fest dates for conflicts.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "anchor": true,
+      "label": "Spyder Kickoff Night",
+      "key": true
+    },
+    {
+      "id": "E15",
+      "track": "events",
+      "date": "2027-05-17",
+      "title": "Kickoff Night recap + results to Spyder and Tommy",
+      "owner": "Macy",
+      "lead": "",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "R20",
+      "track": "reg",
+      "date": "2027-05-28",
+      "title": "May review: half-day look-back before camps",
+      "owner": "Macy",
+      "lead": "Half-day, not 45 min.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    },
+    {
+      "id": "P24",
+      "track": "partner",
+      "date": "2027-06-07",
+      "title": "Summer live: log registrations by partner every Friday",
+      "owner": "Macy",
+      "lead": "Capture content and keep partners updated monthly.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "end": "2027-08-27"
+    },
+    {
+      "id": "R21",
+      "track": "reg",
+      "date": "2027-06-07",
+      "title": "SUMMER CAMPS START",
+      "owner": "All",
+      "lead": "",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "anchor": true,
+      "label": "Summer camps start",
+      "key": true
+    },
+    {
+      "id": "R22",
+      "track": "reg",
+      "date": "2027-06-21",
+      "title": "Light week: Jun 21",
+      "owner": "Macy",
+      "lead": "Check enrollment vs last year in the March review and push if behind.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": ""
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var DATA = JSON.parse(document.getElementById('roadmap-data').textContent);
+  var TRACKS = DATA.tracks, TASKS = DATA.tasks;
+  var STATUSES = ['Not Started','In Progress','Needs Tommy Sign-Off','Live','Done'];
+  var STORE_KEY = 'beachsports-roadmap-v2';
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var MONTHS = [
+    {id:'2026-12',label:'Dec 2026',long:'December 2026'},{id:'2027-01',label:'Jan',long:'January'},
+    {id:'2027-02',label:'Feb',long:'February'},{id:'2027-03',label:'Mar',long:'March'},
+    {id:'2027-04',label:'Apr',long:'April'},{id:'2027-05',label:'May',long:'May'},
+    {id:'2027-06',label:'Jun',long:'June'}
+  ];
+  var TILE_BG = ['#FBAC2B','#10B48A','#F37730','#FF1E42'];
+  var TILE_FG = ['#1A1A1A','#1A1A1A','#1A1A1A','#1A1A1A'];
+  var trackById = {}; TRACKS.forEach(function(t){trackById[t.id]=t;});
+  var used = {}; TASKS.forEach(function(t){used[t.track]=true;});
+
+  var mem = {};
+  function loadStore(){
+    try{ var r = window.localStorage.getItem(STORE_KEY); if(r) return JSON.parse(r) || {}; }catch(e){}
+    return mem;
+  }
+  var state = {
+    over: loadStore(), month:'all', hideDone:false, openId:null, exportMode:'summary',
+    tracks: new Set(TRACKS.filter(function(t){return used[t.id];}).map(function(t){return t.id;}))
+  };
+  function saveStore(){ mem = state.over; try{ window.localStorage.setItem(STORE_KEY, JSON.stringify(state.over)); }catch(e){} }
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function eff(t){ var o = state.over[t.id]; return o ? Object.assign({}, t, o) : t; }
+  function pd(s){ var p=s.split('-').map(Number); return new Date(p[0],p[1]-1,p[2],12); }
+  function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function fmt(s){ var d=pd(s); return MON[d.getMonth()]+' '+d.getDate(); }
+  function fmtLong(s){ var d=pd(s); return DOW[d.getDay()]+', '+MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear(); }
+  function range(t){
+    if(!t.end || t.end===t.date) return fmt(t.date);
+    var a=pd(t.date), b=pd(t.end);
+    return a.getMonth()===b.getMonth() ? fmt(t.date)+'–'+b.getDate() : fmt(t.date)+' – '+fmt(t.end);
+  }
+  function monthOf(date){ return date.slice(0,7); }
+  function weekStart(s){ var d=pd(s); var k=(d.getDay()+6)%7; d.setDate(d.getDate()-k); return iso(d); }
+  var TODAY = new Date(); TODAY.setHours(12,0,0,0);
+  function daysTo(s){ return Math.round((pd(s)-TODAY)/864e5); }
+  function cdText(s){ var n=daysTo(s); if(n===0) return 'Today'; if(n===1) return 'Tomorrow'; if(n>1) return n+' days to go'; return Math.abs(n)+' days ago'; }
+  function slug(s){ return s.replace(/[^A-Za-z]+/g,'-'); }
+  function isBlue(){ return false; }
+  function toast(msg){ var el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){el.classList.remove('show');},2000); }
+
+  function visible(t){ if(!state.tracks.has(t.track)) return false; if(state.hideDone && t.status==='Done') return false; return true; }
+  function all(){ return TASKS.map(eff); }
+  function sortFn(a,b){ if(a.date!==b.date) return a.date<b.date?-1:1; if(!!a.anchor!==!!b.anchor) return a.anchor?-1:1; return a.id<b.id?-1:1; }
+
+  function renderHero(){
+    var list = all().filter(function(t){return t.anchor;}).sort(sortFn), h='';
+    list.forEach(function(t,i){
+      h += '<button class="tile'+(t.id==='R11'?' big':'')+'" data-open="'+esc(t.id)+'" style="--bg:'+TILE_BG[i%4]+';--fg:'+TILE_FG[i%4]+'">'+
+        '<div class="lbl">'+esc(t.label||t.title)+'</div><div class="dt">'+esc(fmt(t.date))+'</div><div class="cd">'+esc(cdText(t.date))+'</div></button>';
+    });
+    document.getElementById('tiles').innerHTML = h;
+    var pend = all().filter(function(t){return t.tommy && t.status!=='Done';}).sort(sortFn);
+    document.getElementById('tommyCount').innerHTML = pend.length+'<small>pending</small>';
+    var todayIso = iso(TODAY);
+    var nxt = pend.filter(function(t){return t.date>=todayIso;}).slice(0,3), th='';
+    if(!nxt.length) th='<li class="note">All caught up.</li>';
+    nxt.forEach(function(t){ th+='<li><button data-open="'+esc(t.id)+'"><span class="d">'+esc(fmt(t.date))+'</span><span>'+esc(t.title)+'</span></button></li>'; });
+    document.getElementById('tommyList').innerHTML = th;
+  }
+  function renderPills(){
+    var h='';
+    TRACKS.forEach(function(t){
+      if(used[t.id]){
+        h += '<button class="pill" style="--c:'+t.color+';--t:'+(isBlue(t.id)?'#fff':'#1A1A1A')+'" data-track="'+t.id+'" aria-pressed="'+state.tracks.has(t.id)+'"><span class="dot"></span>'+esc(t.name)+'</button>';
+      } else {
+        h += '<span class="pill soon" style="--c:'+t.color+'" title="Not built yet"><span class="dot"></span>'+esc(t.name)+' <small>soon</small></span>';
+      }
+    });
+    document.getElementById('pills').innerHTML = h;
+  }
+  function renderTabs(){
+    var counts = {}; all().filter(visible).forEach(function(t){ var m=monthOf(t.date); counts[m]=(counts[m]||0)+1; });
+    var h = '<button class="tab" role="tab" data-month="all" aria-selected="'+(state.month==='all')+'">All months</button>';
+    MONTHS.forEach(function(m){ h += '<button class="tab" role="tab" data-month="'+m.id+'" aria-selected="'+(state.month===m.id)+'">'+esc(m.label)+'<small>'+(counts[m.id]||0)+'</small></button>'; });
+    document.getElementById('tabs').innerHTML = h;
+  }
+  function rowHTML(t){
+    return '<button class="mrow'+(t.status==='Done'?' done':'')+'" data-open="'+esc(t.id)+'" style="--c:'+trackById[t.track].color+'"><span class="d">'+esc(fmt(t.date))+'</span><span class="t">'+esc(t.title)+(t.tommy?' <span class="tag tommy">Tommy</span>':'')+'</span></button>';
+  }
+  function renderAll(){
+    var tasks = all().filter(visible).sort(sortFn), h='<div class="mgrid">';
+    MONTHS.forEach(function(m){
+      var inM = tasks.filter(function(t){return monthOf(t.date)===m.id;});
+      var keyed = inM.filter(function(t){return t.key||t.anchor||t.tommy;}), shown = keyed.slice(0,8), rest = inM.length-shown.length;
+      h += '<section class="mcol"><h3><span>'+esc(m.long)+'</span><button data-month="'+m.id+'">'+inM.length+' items →</button></h3>';
+      if(!inM.length) h+='<div class="more">Nothing scheduled with these filters.</div>';
+      shown.forEach(function(t){ h+=rowHTML(t); });
+      if(rest>0) h+='<div class="more">+ '+rest+' more this month</div>';
+      h += '</section>';
+    });
+    return h+'</div>';
+  }
+  function cardHTML(t){
+    var tr=trackById[t.track];
+    var tags='<span class="tag track'+(isBlue(t.track)?' blue':'')+'" style="--c:'+tr.color+'">'+esc(tr.name)+'</span>';
+    if(t.owner) tags+='<span class="tag">'+esc(t.owner)+'</span>';
+    if(t.tommy) tags+='<span class="tag tommy">Tommy approval needed</span>';
+    if(t.status!=='Not Started') tags+='<span class="tag st-'+slug(t.status)+'">'+esc(t.status)+'</span>';
+    if(t.assumed) tags+='<span class="tag assumed">Assumed date</span>';
+    return '<article class="card'+(t.status==='Done'?' done':'')+'" tabindex="0" data-open="'+esc(t.id)+'">'+
+      '<input type="checkbox" data-check="'+esc(t.id)+'" aria-label="Mark done"'+(t.status==='Done'?' checked':'')+'>'+
+      '<div class="body"><div class="date">'+esc(range(t))+'</div><div class="title">'+esc(t.title)+'</div><div class="tags">'+tags+'</div></div></article>';
+  }
+  function renderMonth(){
+    var tasks = all().filter(visible).filter(function(t){return monthOf(t.date)===state.month;}).sort(sortFn);
+    if(!tasks.length) return '<div class="empty-state">Nothing in this month with the current filters.</div>';
+    var weeks={}, order=[];
+    tasks.forEach(function(t){ var w=weekStart(t.date); if(!weeks[w]){weeks[w]=[];order.push(w);} weeks[w].push(t); });
+    return order.map(function(w){ return '<section class="week"><h4>Week of '+esc(fmt(w))+'</h4><div class="cards">'+weeks[w].map(cardHTML).join('')+'</div></section>'; }).join('');
+  }
+  function renderLegend(){
+    document.getElementById('legend').innerHTML = '<b>Tracks 1 and 2</b> are locked. Paid Ads, Email &amp; Local SEO and Organic Social come next. <span class="tag assumed">Assumed date</span> marks a date or lead time to confirm.';
+  }
+  function renderMain(){ document.getElementById('main').innerHTML = state.month==='all' ? renderAll() : renderMonth(); }
+  function renderFooter(){
+    var n=Object.keys(state.over).length, r=DATA.meta&&DATA.meta.rhythm?DATA.meta.rhythm:'';
+    document.getElementById('footer').textContent = r+(n?' · '+n+' task'+(n>1?'s':'')+' edited in this browser.':'');
+    document.getElementById('sub').textContent = TASKS.length+' milestones across Registration, Partnerships and Live Events. Click any card for the details. Your edits save automatically in this browser.';
+  }
+  function renderAllViews(){ renderHero(); renderPills(); renderTabs(); renderLegend(); renderMain(); renderFooter(); }
+
+  function openDrawer(id,quiet){
+    var base = TASKS.filter(function(t){return t.id===id;})[0]; if(!base) return;
+    var t = eff(base), tr = trackById[t.track];
+    state.openId = id;
+    var dr = document.getElementById('drawer');
+    var statusOpts = STATUSES.map(function(s){return '<option'+(s===t.status?' selected':'')+'>'+esc(s)+'</option>';}).join('');
+    var tags = '<span class="tag">'+esc(tr.name)+'</span>'+(t.assumed?' <span class="tag assumed">Assumed date</span>':'')+(t.tommy?' <span class="tag tommy">Tommy approval needed</span>':'');
+    var endNote = t.end ? '<div class="note">Runs through '+esc(fmtLong(t.end))+'.</div>' : '';
+    dr.innerHTML =
+      '<header class="'+(isBlue(t.track)?'blue':'')+'" style="--c:'+tr.color+'"><button class="x" data-close aria-label="Close">×</button><div class="tags">'+tags+'</div><h2>'+esc(t.title)+'</h2></header>'+
+      '<div class="scroll">'+
+      '<div class="two"><div class="field"><label class="l" for="f-date">Target date</label><input type="date" id="f-date" value="'+esc(t.date)+'"></div>'+
+      '<div class="field"><label class="l" for="f-status">Status</label><select id="f-status">'+statusOpts+'</select></div></div>'+endNote+
+      '<div class="field"><label class="l" for="f-owner">Owner</label><input type="text" id="f-owner" value="'+esc(t.owner)+'"></div>'+
+      '<label class="approval'+(t.tommy?' on':'')+'"><input type="checkbox" id="f-tommy"'+(t.tommy?' checked':'')+'> Tommy approval needed (financial or final sign-off)</label>'+
+      (t.lead?'<div class="field"><label class="l">Lead time and notes</label><div class="lead">'+esc(t.lead)+'</div></div>':'')+
+      '<div class="field"><label class="l" for="f-notes">Your notes</label><textarea id="f-notes" placeholder="Add a note, a link, or what changed">'+esc(t.notes||'')+'</textarea></div>'+
+      '<div class="note">Changes save automatically in this browser. Use Export when you want to send updates back.</div>'+
+      '<div><button class="btn" id="f-revert">Revert this task to the original</button></div></div>';
+    document.getElementById('overlay').classList.add('open');
+    dr.classList.add('open'); dr.setAttribute('aria-hidden','false');
+    if(!quiet){ var x=dr.querySelector('.x'); if(x) x.focus({preventScroll:true}); }
+  }
+  function closeDrawer(){
+    state.openId=null; document.getElementById('overlay').classList.remove('open');
+    var dr=document.getElementById('drawer'); dr.classList.remove('open'); dr.setAttribute('aria-hidden','true');
+  }
+  function setField(id,key,val){
+    var base = TASKS.filter(function(t){return t.id===id;})[0]; if(!base) return;
+    var o = Object.assign({}, state.over[id]||{});
+    if(val===base[key] || (key==='notes' && val==='' && !base.notes)) delete o[key]; else o[key]=val;
+    if(Object.keys(o).length) state.over[id]=o; else delete state.over[id];
+    saveStore();
+  }
+
+  function changes(){
+    var out=[];
+    TASKS.forEach(function(b){
+      var o=state.over[b.id]; if(!o) return; var parts=[];
+      Object.keys(o).forEach(function(k){
+        var from=b[k]==null?'':b[k], to=o[k], name=k;
+        if(k==='tommy'){ from=b.tommy?'yes':'no'; to=o[k]?'yes':'no'; name='Tommy approval'; }
+        if(k==='date'){ from=fmt(from); to=fmt(to); }
+        parts.push(name+': '+(from===''?'(blank)':from)+' → '+(to===''?'(blank)':to));
+      });
+      out.push('• '+b.title+' ['+b.id+'] — '+parts.join('; '));
+    });
+    return out;
+  }
+  function fullJson(){
+    var copy = JSON.parse(JSON.stringify(DATA)); copy.tasks = TASKS.map(eff);
+    copy.meta.exportedAt = new Date().toISOString();
+    return JSON.stringify(copy,null,2);
+  }
+  function renderExport(){
+    var ta=document.getElementById('modalText'), note=document.getElementById('modalNote');
+    document.getElementById('mtSummary').classList.toggle('primary', state.exportMode==='summary');
+    document.getElementById('mtJson').classList.toggle('primary', state.exportMode==='json');
+    if(state.exportMode==='summary'){
+      var c=changes();
+      note.textContent = c.length ? 'Paste this to Claude to update the master timeline.' : 'No edits yet. Change a date, status or note and it will show up here.';
+      ta.value = c.length ? 'BeachSports roadmap updates ('+new Date().toLocaleDateString()+')\n\n'+c.join('\n') : '';
+    } else {
+      note.textContent = 'The full timeline with your edits applied. Paste it back to Claude, or replace the JSON block at the bottom of the HTML file.';
+      ta.value = fullJson();
+    }
+  }
+  function fallbackCopy(txt){ var ta=document.getElementById('modalText'); ta.value=txt; ta.select(); try{ document.execCommand('copy'); toast('Copied'); }catch(e){ toast('Select the text and copy it'); } }
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){toast('Copied');}, function(){fallbackCopy(txt);}); }
+    else fallbackCopy(txt);
+  }
+
+  document.addEventListener('click', function(e){
+    var el = e.target, chk = el.closest && el.closest('[data-check]');
+    if(chk){
+      var id = chk.getAttribute('data-check'), base = TASKS.filter(function(t){return t.id===id;})[0];
+      setField(id,'status', chk.checked ? 'Done' : (base.status==='Done'?'Not Started':base.status));
+      e.stopPropagation(); renderAllViews(); return;
+    }
+    var pill = el.closest && el.closest('[data-track]');
+    if(pill){ var tid=pill.getAttribute('data-track'); if(state.tracks.has(tid)) state.tracks.delete(tid); else state.tracks.add(tid); renderAllViews(); return; }
+    var mon = el.closest && el.closest('[data-month]');
+    if(mon){ state.month = mon.getAttribute('data-month'); renderTabs(); renderMain(); return; }
+    var op = el.closest && el.closest('[data-open]');
+    if(op){ openDrawer(op.getAttribute('data-open')); return; }
+    if(el.closest && el.closest('[data-close]')) closeDrawer();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){ closeDrawer(); closeModal(); }
+    if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('card')){ e.preventDefault(); openDrawer(e.target.getAttribute('data-open')); }
+  });
+  document.getElementById('overlay').addEventListener('click', closeDrawer);
+  document.getElementById('hideDone').addEventListener('change', function(e){ state.hideDone=e.target.checked; renderAllViews(); });
+
+  var drawer = document.getElementById('drawer');
+  drawer.addEventListener('change', function(e){
+    var id=state.openId; if(!id) return; var t=e.target;
+    if(t.id==='f-date'){ if(t.value) setField(id,'date',t.value); }
+    else if(t.id==='f-status') setField(id,'status',t.value);
+    else if(t.id==='f-owner') setField(id,'owner',t.value);
+    else if(t.id==='f-tommy') setField(id,'tommy',t.checked);
+    else if(t.id==='f-notes') setField(id,'notes',t.value);
+    else return;
+    renderAllViews(); if(t.id==='f-tommy'){ openDrawer(id,true); } toast('Saved');
+  });
+  drawer.addEventListener('input', function(e){ if(e.target.id==='f-notes' && state.openId){ setField(state.openId,'notes',e.target.value); renderFooter(); } });
+  drawer.addEventListener('click', function(e){
+    if(e.target.id==='f-revert' && state.openId){ var id=state.openId; delete state.over[id]; saveStore(); renderAllViews(); openDrawer(id); toast('Reverted'); }
+  });
+
+  function openModal(){ state.exportMode='summary'; renderExport(); document.getElementById('modal').classList.add('open'); }
+  function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+  document.getElementById('btnExport').addEventListener('click', openModal);
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalBg').addEventListener('click', closeModal);
+  document.getElementById('mtSummary').addEventListener('click', function(){state.exportMode='summary';renderExport();});
+  document.getElementById('mtJson').addEventListener('click', function(){state.exportMode='json';renderExport();});
+  document.getElementById('copyBtn').addEventListener('click', function(){ copyText(document.getElementById('modalText').value); });
+  document.getElementById('dlBtn').addEventListener('click', function(){
+    var blob=new Blob([fullJson()],{type:'application/json'}), a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download='beachsports-roadmap-updated.json'; document.body.appendChild(a); a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},500);
+  });
+  var armed=false, timer=null;
+  document.getElementById('btnReset').addEventListener('click', function(){
+    var b=this;
+    if(!armed){ armed=true; b.textContent='Click again to confirm'; timer=setTimeout(function(){armed=false;b.textContent='Reset my edits';},3000); return; }
+    clearTimeout(timer); armed=false; b.textContent='Reset my edits';
+    state.over={}; saveStore(); closeDrawer(); renderAllViews(); toast('All edits cleared');
+  });
+
+  renderAllViews();
+})();
+</script>
+</body>
+</html>

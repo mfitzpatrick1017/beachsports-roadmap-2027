@@ -6,153 +6,201 @@
 <title>BeachSports 2027 Marketing Roadmap</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..900;1,9..144,600..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600..900,0..100,0..1;1,9..144,600..900,0..100,0..1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+/* ===== Graza-inspired system: warm cream paper, olive ink, loud lime / butter / tomato accents,
+   chunky offset shadows, soft wonky serif headlines, hand-drawn squiggles ===== */
 :root{
-  --cream:#FAF7F2; --white:#FFFFFF; --ink:#1A1A1A; --muted:#5d5a55;
-  --blue:#10B48A; --yellow:#FBAC2B; --coral:#F37730; --lime:#FF1E42; --lav:#C084FC;
-  --shadow:4px 4px 0 #1A1A1A; --shadow-sm:3px 3px 0 #1A1A1A;
+  --cream:#FFF6DC; --paper:#FFFDF6; --white:#FFFFFF; --ink:#18220F; --muted:#586048;
+  --olive:#1D7F57; --lime:#10B48A; --butter:#FFD23F; --tomato:#FF5A36; --pink:#EE3C4A; --aqua:#7ED8E6; --lav:#B9A7FF;
+  --shadow:5px 5px 0 var(--ink); --shadow-sm:3px 3px 0 var(--ink); --shadow-lg:8px 8px 0 var(--ink);
   --head:'Fraunces',Georgia,'Times New Roman',serif;
   --body:'Plus Jakarta Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --fvs:"SOFT" 100,"WONK" 1;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 6 Q6 -1 12 6 T24 6' fill='none' stroke='%2318220F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --wave-red:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Cpath d='M0 5 Q5 -1 10 5 T20 5' fill='none' stroke='%23FF5A36' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+body{margin:0;background-color:var(--cream);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
 button{font:inherit;color:inherit;cursor:pointer}
-.wrap{max-width:1260px;margin:0 auto;padding:30px 22px 64px}
+h1,h2,h3,h4,.card .title,.card .date,.mrow .d,.nextup .d{font-variation-settings:var(--fvs)}
+.wrap{max-width:1260px;margin:0 auto;padding:34px 22px 72px}
 
 /* header */
-.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.top{position:relative;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
 .eyebrow{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-h1{font-family:var(--head);font-weight:850;font-size:clamp(34px,5.4vw,60px);line-height:1;letter-spacing:-.025em;margin:6px 0 0}
-h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 62%,var(--yellow) 62% 92%,transparent 92%);padding:0 4px}
-.sub{color:var(--muted);font-size:14px;margin-top:10px;max-width:60ch}
+.top .eyebrow{display:inline-block;background:var(--butter);border:2.5px solid var(--ink);border-radius:999px;padding:5px 14px;transform:rotate(-2deg);box-shadow:var(--shadow-sm)}
+h1{font-family:var(--head);font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{border:2px solid var(--ink);background:var(--white);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:800;box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn{border:2.5px solid var(--ink);background:var(--white);border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:800;box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px) rotate(-1deg);box-shadow:5px 5px 0 var(--ink)}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.btn.primary{background:var(--ink);color:#fff}
-.btn.coral{background:var(--coral)}
-.btn:focus-visible,.pill:focus-visible,.tab:focus-visible,.tile:focus-visible,.card:focus-visible,.mrow:focus-visible,.tl li button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-
+.btn.primary{background:var(--ink);color:var(--lime)}
+.btn.coral{background:var(--tomato)}
+.btn:focus-visible,.pill:focus-visible,.tab:focus-visible,
 /* hero strip */
-.hero{display:grid;gap:16px;grid-template-columns:1fr;margin-bottom:26px;align-items:start}
-@media(min-width:1000px){.hero{grid-template-columns:2.35fr 1fr}}
-.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
-.tile{--bg:var(--yellow);--fg:var(--ink);text-align:left;border:2px solid var(--ink);border-radius:18px;background:var(--bg);color:var(--fg);padding:16px 16px 14px;box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;gap:2px;min-height:152px}
-.tile:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.tile .lbl{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.tile .dt{font-family:var(--head);font-weight:850;font-size:42px;line-height:1;letter-spacing:-.03em;margin-top:auto}
-.tile .cd{font-size:13px;font-weight:700;margin-top:6px}
-.tile.big{box-shadow:6px 6px 0 var(--ink)}
-.signoff{border:2px solid var(--ink);border-radius:18px;background:var(--white);box-shadow:var(--shadow);padding:16px}
-.signoff .eyebrow{display:flex;justify-content:space-between;align-items:center}
-.count{font-family:var(--head);font-weight:900;font-size:56px;line-height:1;letter-spacing:-.04em;margin:6px 0 2px}
-.count small{font-family:var(--body);font-size:14px;font-weight:700;letter-spacing:0;margin-left:8px}
-.signoff ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
-.signoff li button{width:100%;text-align:left;background:var(--cream);border:2px solid var(--ink);border-radius:12px;padding:7px 10px;display:flex;gap:10px;align-items:baseline;font-size:13px}
-.signoff li button:hover{background:var(--yellow)}
-.signoff .d{font-weight:800;min-width:50px}
+.hero{margin-bottom:34px}
+.nextup{border:2.5px solid var(--ink);border-radius:28px;background:var(--paper);box-shadow:var(--shadow);padding:18px}
+.nextup ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.nextup li button{width:100%;text-align:left;background:var(--white);border:2.5px solid var(--ink);border-radius:14px;padding:9px 12px;display:flex;gap:12px;align-items:baseline;font-size:14px;font-weight:600}
+.nextup li button:hover{background:var(--butter)}
+.nextup .d{font-weight:900;min-width:52px}
+.nextup .cd{margin-left:auto;font-size:12px;font-weight:800;white-space:nowrap;color:var(--muted)}
 
 /* controls */
-.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:20px}
 .pills{display:flex;flex-wrap:wrap;gap:10px}
-.pill{--c:var(--blue);--t:var(--ink);display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--c);color:var(--t);border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:800;box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s}
-.pill:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
-.pill[aria-pressed="false"]{background:var(--white);color:var(--muted);box-shadow:none;border-style:dashed;border-color:#8b877f}
+.pill{--c:var(--lime);--t:var(--ink);display:inline-flex;align-items:center;gap:8px;border:2.5px solid var(--ink);background:var(--c);color:var(--t);border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:800;box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s}
+.pill:hover{transform:translate(-1px,-1px) rotate(-1deg);box-shadow:5px 5px 0 var(--ink)}
+.pill[aria-pressed="false"]{background:var(--paper);color:var(--muted);box-shadow:none;border-style:dashed;border-color:#8b9078}
 .pill[aria-pressed="false"]:hover{transform:none;box-shadow:none}
-.pill .dot{width:11px;height:11px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
-.pill.soon{background:var(--white);color:#8b877f;border-style:dashed;border-color:#b9b4aa;box-shadow:none;cursor:default}
+.pill .dot{width:12px;height:12px;border-radius:50%;background:var(--c);border:2.5px solid var(--ink)}
+.pill.soon{background:var(--paper);color:#80856e;border-style:dashed;border-color:#b3b79f;box-shadow:none;cursor:default}
 .pill.soon:hover{transform:none;box-shadow:none}
-.pill.soon .dot{background:var(--c);opacity:.7;border-color:#8b877f}
+.pill.soon .dot{background:var(--c);opacity:.7;border-color:#80856e}
 .pill small{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 .opts label{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700;cursor:pointer}
-.opts input{width:18px;height:18px;accent-color:var(--ink)}
+.opts input{width:19px;height:19px;accent-color:var(--olive)}
 
 /* tabs */
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px 8px;scrollbar-width:thin}
-.tab{white-space:nowrap;border:2px solid var(--ink);background:var(--white);border-radius:12px;padding:8px 16px;font-weight:800;font-size:14px}
-.tab:hover{background:var(--yellow)}
-.tab[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--blue)}
-.tab small{font-weight:700;opacity:.7;margin-left:6px}
-.note-line{font-size:13px;color:var(--muted);margin:0 0 18px}
-.note-line b{color:var(--ink)}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 6px 14px;margin:0 -6px 8px;scrollbar-width:thin}
+.tab{white-space:nowrap;border:2.5px solid var(--ink);background:var(--paper);border-radius:14px;padding:8px 17px;font-weight:800;font-size:14px;font-family:var(--head);font-variation-settings:var(--fvs);transition:transform .12s}
+.tab:hover{background:var(--butter);transform:translateY(-2px) rotate(-1deg)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--cream);box-shadow:4px 4px 0 var(--lime)}
+.tab small{font-family:var(--body);font-weight:800;opacity:.75;margin-left:7px}
 
 /* all months */
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
-.mcol{background:var(--white);border:2px solid var(--ink);border-radius:18px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:8px}
-.mcol h3{margin:0 0 4px;font-family:var(--head);font-weight:850;font-size:24px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.mcol h3 button{border:2px solid var(--ink);background:var(--cream);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;font-family:var(--body);letter-spacing:0}
-.mcol h3 button:hover{background:var(--yellow)}
-.mrow{--c:var(--blue);display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:7px 8px 7px 12px;position:relative}
-.mrow:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:5px;background:var(--c);border:1.5px solid var(--ink)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.mcol{background:var(--paper);border:2.5px solid var(--ink);border-radius:26px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:6px}
+.mcol:nth-child(3n+1){border-top:14px solid var(--lime)}
+.mcol:nth-child(3n+2){border-top:14px solid var(--butter)}
+.mcol:nth-child(3n){border-top:14px solid var(--tomato)}
+.mcol h3{margin:0 0 6px;font-family:var(--head);font-weight:900;font-size:28px;line-height:1;letter-spacing:-.03em;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mcol h3 button{border:2.5px solid var(--ink);background:var(--cream);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:800;font-family:var(--body);letter-spacing:0}
+.mcol h3 button:hover{background:var(--butter)}
+.mrow{--c:var(--lime);display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:7px 8px 7px 28px;position:relative}
+.mrow:before{content:"";position:absolute;left:5px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--c);border:2.5px solid var(--ink)}
 .mrow:hover{background:var(--cream)}
-.mrow .d{font-weight:800;font-size:12.5px;min-width:46px}
+.mrow .d{font-weight:900;font-size:13px;min-width:46px}
 .mrow .t{font-size:13.5px;font-weight:500}
 .mrow.done .t{text-decoration:line-through;color:var(--muted)}
 .more{font-size:12.5px;font-weight:700;color:var(--muted);padding:2px 6px}
 
-/* month cards */
-.week{margin-bottom:28px}
-.week h4{margin:0 0 12px;font-family:var(--head);font-weight:800;font-size:19px;display:flex;align-items:center;gap:12px}
-.week h4:after{content:"";flex:1;height:2px;background:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
-.card{--c:var(--blue);background:var(--white);border:2px solid var(--ink);border-radius:16px;box-shadow:var(--shadow);padding:14px 15px;display:flex;gap:12px;cursor:pointer;transition:transform .12s,box-shadow .12s;outline:none}
-.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.card.done{background:#f1eee8}
-.card.done .title{text-decoration:line-through;color:var(--muted)}
-.card input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:2px solid var(--ink);border-radius:7px;background:#fff;flex:none;margin-top:1px;cursor:pointer;display:grid;place-content:center}
-.card input[type=checkbox]:checked{background:var(--blue)}
-.card input[type=checkbox]:checked:after{content:"✓";font-weight:900;font-size:15px;line-height:1}
-.card .body{flex:1;min-width:0}
-.card .date{font-size:12.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
-.card .title{font-size:15.5px;font-weight:700;line-height:1.35;margin:3px 0 10px}
+/* month view: calendar + to-do workspace */
+.ws{display:grid;grid-template-columns:minmax(250px,3fr) 7fr;gap:24px;align-items:start}
+@media(max-width:900px){.ws{grid-template-columns:1fr}.todo{position:static!important;max-height:none!important}}
+.todo,.cal{background:#fff;border:1px solid #D8CFB6;border-radius:16px;box-shadow:0 1px 2px rgba(24,34,15,.05),0 6px 16px -8px rgba(24,34,15,.12)}
+.todo{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:18px}
+.todo.over{outline:2px dashed var(--tomato);outline-offset:3px}
+.todo-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.todo-h h3{margin:0;font-family:var(--head);font-weight:900;font-size:22px;letter-spacing:-.02em}
+.todo-h h3 .n{font-family:var(--body);font-size:12px;font-weight:800;color:var(--muted);margin-left:6px}
+.lnk{background:none;border:0;padding:0;font-size:12px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.lnk:hover{color:var(--ink)}
+.todo-sub{margin:4px 0 14px;font-size:12.5px;color:var(--muted)}
+.todo-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.td{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #D8CFB6;border-radius:12px;padding:10px 11px;cursor:grab;transition:border-color .15s,box-shadow .15s;outline:none}
+.td:hover,.td:focus-visible{border-color:#BDB295;box-shadow:0 4px 12px -6px rgba(24,34,15,.25)}
+.td.auto{border-style:dashed;border-color:#8E8668}
+.td.done{background:#FAF7EE}
+.td.done .tt{text-decoration:line-through;color:var(--muted)}
+.td.dragging,.chip.dragging{opacity:.4}
+.td input[type=checkbox],.chip input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;border:2px solid var(--ink);background:#fff;cursor:pointer;display:grid;place-content:center}
+.td input[type=checkbox]{width:18px;height:18px;border-radius:6px;margin-top:1px}
+.td input[type=checkbox]:checked,.chip input[type=checkbox]:checked{background:var(--lime)}
+.td input[type=checkbox]:checked:after{content:"\2713";font-weight:900;font-size:12px;line-height:1}
+.tb{min-width:0;flex:1}
+.tt{font-size:13.5px;font-weight:700;line-height:1.3}
+.tm{display:flex;align-items:center;flex-wrap:wrap;gap:3px 7px;margin-top:5px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.tm .hint{font-variant-numeric:tabular-nums}
+.cdot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c,#FFFDF6);border:1.5px solid var(--ink)}
+.cdot.co{background:var(--tomato)}
+.todo-empty{font-size:13px;color:var(--muted);padding:6px 2px}
+.cal{overflow-x:auto}
+.cal-in{min-width:640px}
+.cal-title{margin:0;padding:16px 18px 12px;font-family:var(--head);font-weight:900;font-size:24px;letter-spacing:-.02em}
+.dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #D8CFB6;border-bottom:1px solid #D8CFB6;background:#FBF7EA}
+.dow div{padding:7px 9px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wk{position:relative;border-bottom:1px solid #E8E1CC}
+.wk:last-child{border-bottom:0}
+.wk.hl:before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--col)*100%/7);width:calc(100%/7);background:rgba(16,180,138,.16);pointer-events:none}
+.wk-grid{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-content:start;min-height:116px;padding-bottom:6px;background-image:linear-gradient(to right,#E8E1CC 1px,transparent 1px);background-size:calc(100%/7) 100%}
+.dn{grid-row:1;padding:6px 9px 4px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.dn.out{color:#B7B09A;font-weight:600}
+.dn.today span{display:inline-block;min-width:22px;padding:0 5px;border-radius:999px;background:var(--tomato);color:#fff;text-align:center}
+.chip{display:flex;align-items:flex-start;gap:6px;min-width:0;margin:2px 5px;padding:4px 7px;border-radius:8px;font-size:12px;line-height:1.25;cursor:pointer;outline:none}
+.chip:focus-visible{outline:3px solid var(--tomato);outline-offset:1px}
+.chip input[type=checkbox]{width:14px;height:14px;border-width:1.5px;border-radius:4px;margin-top:1px}
+.chip input[type=checkbox]:checked:after{content:"\2713";font-weight:900;font-size:10px;line-height:1}
+.chip .ct{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chip.fixed{background:var(--c);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-weight:800;color:var(--ink);cursor:grab}
+.chip.fixed .x{color:var(--ink);opacity:.6}
+.chip.fixed .x:hover{opacity:1}
+.td.fixed{background:var(--c);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.td.fixed:hover{border-color:var(--ink)}
+.td.fixed .tt{font-weight:800}
+.td.fixed .tm{color:var(--ink)}
+.td.fixed.done{background:var(--c);opacity:.75}
+.chip.todo{background:#fff;border:1.5px solid #BDB295;font-weight:600;cursor:grab}
+.chip.todo.auto{border-style:dashed;border-color:#8E8668}
+.chip.cl{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.chip.cr{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.chip.done .ct{text-decoration:line-through;opacity:.6}
+.chip .x{flex:none;border:0;background:none;padding:0 2px;font-size:15px;line-height:1;font-weight:800;color:var(--muted)}
+.chip .x:hover{color:var(--ink)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:11.5px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;background:var(--cream);white-space:nowrap}
+.opp{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.opp .dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--tomato);border:2.5px solid var(--ink)}
+.mrow .d{display:flex;flex-direction:column;align-items:flex-start;flex:none;width:66px;min-width:66px}
+.mrow .opp{margin-top:4px;font-size:9.5px;letter-spacing:.05em;gap:4px;align-items:flex-start;white-space:normal;line-height:1.15}
+.mrow .opp .dot{width:10px;height:10px;border-width:2px;margin-top:1px}
+.tag{font-size:11.5px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:1px 10px;background:var(--cream);white-space:nowrap}
 .tag.track{background:var(--c)}
-.tag.track.blue{color:#fff}
-.tag.tommy{background:var(--coral)}
 .tag.assumed{background:var(--white);border-style:dashed}
-.tag.st-In-Progress{background:var(--lav)}
-.tag.st-Live{background:var(--blue)}
-.tag.st-Needs-Tommy-Sign-Off{background:var(--coral)}
-.tag.st-Done{background:var(--blue)}
-.empty-state{padding:44px;text-align:center;font-weight:700;background:var(--white);border:2px dashed var(--ink);border-radius:18px}
+.tag.camp{background:var(--butter)}
+.tag.auto{background:var(--white);border-style:dashed;color:var(--olive)}
+.tag.st-In-Progress{background:var(--aqua)}
+.tag.st-Live{background:var(--lime)}
+.tag.st-Done{background:var(--lime)}
+.empty-state{padding:48px;text-align:center;font-family:var(--head);font-size:20px;font-weight:800;background:var(--paper);border:2.5px dashed var(--ink);border-radius:24px}
 
 /* drawer */
-.overlay{position:fixed;inset:0;background:rgba(26,26,26,.45);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+.overlay{position:fixed;inset:0;background:rgba(24,34,15,.5);opacity:0;pointer-events:none;transition:.2s;z-index:40}
 .overlay.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--cream);z-index:50;transform:translateX(104%);transition:transform .25s ease;border-left:2px solid var(--ink);box-shadow:-6px 0 0 var(--ink);display:flex;flex-direction:column}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100%);background:var(--cream);z-index:50;transform:translateX(104%);transition:transform .25s ease;border-left:3px solid var(--ink);box-shadow:-8px 0 0 var(--ink);display:flex;flex-direction:column}
 .drawer.open{transform:none}
-.drawer header{padding:20px 22px 16px;border-bottom:2px solid var(--ink);background:var(--c,var(--yellow))}
-.drawer header.blue{color:#fff}
-.drawer .x{float:right;border:2px solid var(--ink);background:var(--white);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;font-weight:800}
-.drawer h2{margin:10px 0 0;font-family:var(--head);font-weight:850;font-size:24px;line-height:1.15;letter-spacing:-.015em;padding-right:40px}
-.drawer .scroll{padding:18px 22px 28px;overflow:auto;display:grid;gap:16px}
+.drawer header{padding:22px 24px 20px;border-bottom:3px solid var(--ink);background:var(--c,var(--butter))}
+.drawer .x{float:right;border:2.5px solid var(--ink);background:var(--white);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;font-weight:800}
+.drawer h2{margin:12px 0 0;font-family:var(--head);font-weight:900;font-size:27px;line-height:1.08;letter-spacing:-.025em;padding-right:40px}
+.drawer .scroll{padding:20px 24px 30px;overflow:auto;display:grid;gap:16px}
 .field label.l{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px}
-.field input[type=date],.field input[type=text],.field select,.field textarea{width:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;font:inherit;font-size:14.5px;background:var(--white);color:var(--ink)}
+.field input[type=date],.field input[type=text],.field select,.field textarea{width:100%;padding:10px 12px;border:2.5px solid var(--ink);border-radius:14px;font:inherit;font-size:14.5px;background:var(--white);color:var(--ink)}
 .field textarea{min-height:92px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--blue);outline-offset:1px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--tomato);outline-offset:1px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.lead{background:var(--white);border:2px solid var(--ink);border-radius:12px;padding:11px 13px;font-size:14px;box-shadow:var(--shadow-sm)}
-.approval{display:flex;gap:10px;align-items:center;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;background:var(--white);font-weight:700;font-size:14px}
-.approval input{width:20px;height:20px;accent-color:var(--coral)}
-.approval.on{background:var(--coral);box-shadow:var(--shadow-sm)}
+.lead{background:var(--white);border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:var(--shadow-sm)}
+.approval{display:flex;gap:10px;align-items:center;border:2.5px solid var(--ink);border-radius:16px;padding:10px 12px;background:var(--white);font-weight:700;font-size:14px}
+.approval input{width:20px;height:20px;accent-color:var(--olive)}
+.approval.camp.on{background:var(--butter)}
+.linkrow{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:var(--white);border:2.5px solid var(--ink);border-radius:14px;padding:8px 12px;margin-bottom:8px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow-sm)}
+.linkrow:hover{background:var(--lime)}
+.linkrow .d{font-weight:900;min-width:52px}
 .note{font-size:12.5px;color:var(--muted)}
 
 /* modal */
 .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
 .modal.open{display:flex}
-.modal .bg{position:absolute;inset:0;background:rgba(26,26,26,.55)}
-.modal .box{position:relative;background:var(--cream);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);border-radius:20px;width:min(780px,100%);max-height:90vh;display:flex;flex-direction:column}
-.modal .box header{padding:16px 20px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center;background:var(--yellow);border-radius:18px 18px 0 0}
-.modal h2{margin:0;font-family:var(--head);font-weight:850;font-size:22px}
-.modal .inner{padding:16px 20px 20px;overflow:auto;display:grid;gap:12px}
-.modal textarea{width:100%;min-height:250px;border:2px solid var(--ink);border-radius:12px;padding:12px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:var(--white)}
+.modal .bg{position:absolute;inset:0;background:rgba(24,34,15,.6)}
+.modal .box{position:relative;background:var(--cream);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);border-radius:26px;width:min(780px,100%);max-height:90vh;display:flex;flex-direction:column}
+.modal .box header{padding:16px 22px;border-bottom:3px solid var(--ink);display:flex;justify-content:space-between;align-items:center;background:var(--lime);border-radius:23px 23px 0 0}
+.modal h2{margin:0;font-family:var(--head);font-weight:900;font-size:26px;letter-spacing:-.02em}
+.modal .inner{padding:16px 22px 22px;overflow:auto;display:grid;gap:12px}
+.modal textarea{width:100%;min-height:250px;border:2.5px solid var(--ink);border-radius:14px;padding:12px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:var(--white)}
 .mtabs{display:flex;gap:8px;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80;border:2px solid var(--ink)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--lime);padding:10px 20px;border-radius:999px;font-size:13.5px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:80;border:2.5px solid var(--ink)}
 .toast.show{opacity:1;transform:translateX(-50%)}
-.footer{margin-top:36px;border-top:2px solid var(--ink);padding-top:16px;font-size:13px;color:var(--muted);font-weight:500}
+.footer{margin-top:44px;padding-top:22px;font-size:13px;color:var(--muted);font-weight:500;position:relative}
 @media print{.controls,.actions,.tabs,.drawer,.overlay{display:none!important}body{background:#fff}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -161,22 +209,14 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
 <div class="wrap">
   <header class="top">
     <div>
-      <div class="eyebrow">BeachSports · Marketing roadmap</div>
-      <h1>Dec 2026 <em>to</em> Summer 2027</h1>
-      <div class="sub" id="sub"></div>
-    </div>
-    <div class="actions">
-      <button class="btn primary" id="btnExport">Export updated data</button>
-      <button class="btn coral" id="btnReset">Reset my edits</button>
+      <h1>BeachSports 2027 Roadmap</h1>
     </div>
   </header>
 
   <section class="hero" aria-label="Key dates">
-    <div class="tiles" id="tiles"></div>
-    <aside class="signoff" aria-label="Needs Tommy's sign-off">
-      <div class="eyebrow"><span>Needs Tommy's sign-off</span></div>
-      <div class="count" id="tommyCount">0</div>
-      <ul id="tommyList"></ul>
+    <aside class="nextup" aria-label="Next up">
+      <div class="eyebrow">Next up</div>
+      <ul id="nextList"></ul>
     </aside>
   </section>
 
@@ -186,7 +226,6 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
   </section>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Months"></nav>
-  <p class="note-line" id="legend"></p>
   <main id="main"></main>
   <div class="footer" id="footer"></div>
 </div>
@@ -219,81 +258,67 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
 {
   "meta": {
     "title": "BeachSports 2027 Marketing Roadmap",
-    "version": 1,
+    "version": 2,
     "notes": [
-      "Tracks 1 and 2 are locked: Registration & Approvals, Partnerships & Community, plus the events we agreed in Track 2.",
+      "Tracks 1 and 2 are locked: Camps Running, Partnerships & Community, plus the events we agreed in Track 2.",
       "Paid Ads, Email & Local SEO and Organic Social are not built yet.",
-      "assumed = a date or lead time is an assumption to confirm."
+      "assumed = a date or lead time is an assumption to confirm.",
+      "campWeek = true auto-adds a Registration Reminder Email (Email track) and Social Media Posts (Organic Social track) 7 days before that task's start date. Rules live in meta.autoMilestones."
     ],
-    "rhythm": "Always on: 3 posts a week (Mon / Wed / Fri). Monday plan 9:00. Friday check 2:00 PM (move Jan 1 to Jan 4). Monthly review on the last Friday."
+    "rhythm": "Always on: 3 posts a week (Mon / Wed / Fri). Monday plan 9:00. Friday check 2:00 PM (move Jan 1 to Jan 4). Monthly review on the last Friday.",
+    "autoMilestones": {
+      "leadDays": 7,
+      "items": [
+        {
+          "suffix": "EM",
+          "track": "email",
+          "owner": "Macy",
+          "title": "Registration reminder email: {camp}",
+          "lead": "Auto-added {days} days before the camp week. Send the registration reminder: dates, spots left, how to register."
+        },
+        {
+          "suffix": "SM",
+          "track": "social",
+          "owner": "Macy",
+          "title": "Social media posts: {camp}",
+          "lead": "Auto-added {days} days before the camp week. Schedule the posts that lead into it (fits the Mon / Wed / Fri rhythm): dates, spots left, how to register."
+        }
+      ]
+    }
   },
   "tracks": [
     {
-      "id": "reg",
-      "name": "Registration & Approvals",
-      "color": "#10B48A"
-    },
-    {
       "id": "partner",
       "name": "Partnerships & Community",
-      "color": "#FBAC2B"
+      "color": "#FFD23F"
     },
     {
       "id": "events",
       "name": "Live Events & Expos",
-      "color": "#F37730"
-    },
-    {
-      "id": "paid",
-      "name": "Paid Ads",
-      "color": "#FF1E42"
+      "color": "#FF8A5C"
     },
     {
       "id": "email",
       "name": "Email & Local SEO",
-      "color": "#C084FC"
+      "color": "#7ED8E6"
     },
     {
       "id": "social",
       "name": "Organic Social",
-      "color": "#F9A8D4"
+      "color": "#EE3C4A"
+    },
+    {
+      "id": "reg",
+      "name": "CAMPS RUNNING",
+      "color": "#10B48A"
+    },
+    {
+      "id": "paid",
+      "name": "Paid Ads",
+      "color": "#FF5A7A"
     }
   ],
   "tasks": [
-    {
-      "id": "P01",
-      "track": "partner",
-      "date": "2026-12-07",
-      "title": "Send Tommy one page: Mickey's scope, partner criteria, give-back range, Spyder pitch brief",
-      "owner": "Macy",
-      "lead": "Gating item: nothing with a dollar figure goes to partners until Tommy approves. Mickey's prep checklist also needs his thumbs-up on scope before Dec 8.",
-      "tommy": true,
-      "status": "Not Started",
-      "notes": "",
-      "key": true
-    },
-    {
-      "id": "P02",
-      "track": "partner",
-      "date": "2026-12-07",
-      "title": "Ask Local Anchor's rep: what's in the package, renewal date, deadlines",
-      "owner": "Macy",
-      "lead": "Open since Nov 5.",
-      "tommy": false,
-      "status": "Not Started",
-      "notes": ""
-    },
-    {
-      "id": "R01",
-      "track": "reg",
-      "date": "2026-12-07",
-      "title": "Email City of Hermosa: Jan 1 launch, their open date, link and reporting",
-      "owner": "Macy",
-      "lead": "Hermosa replies slowly. Nudge Dec 11, phone Dec 15, hard deadline Dec 18.",
-      "tommy": false,
-      "status": "Not Started",
-      "notes": ""
-    },
     {
       "id": "P03",
       "track": "partner",
@@ -306,7 +331,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "notes": "",
       "anchor": true,
       "label": "Mickey's meeting",
-      "key": true
+      "key": true,
+      "kind": "fixed"
     },
     {
       "id": "E01",
@@ -319,7 +345,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "status": "Not Started",
       "notes": "",
       "end": "2026-12-10",
-      "key": true
+      "key": true,
+      "kind": "fixed"
     },
     {
       "id": "P04",
@@ -330,41 +357,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "lead": "Same day as the merch pop-up (noon–4 PM), so send it in the morning.",
       "tommy": false,
       "status": "Not Started",
-      "notes": ""
-    },
-    {
-      "id": "P05",
-      "track": "partner",
-      "date": "2026-12-11",
-      "title": "Tommy signs off on PTA / league give-back criteria",
-      "owner": "Tommy",
-      "lead": "Required before any PTA or league outreach.",
-      "tommy": true,
-      "status": "Not Started",
       "notes": "",
-      "key": true
-    },
-    {
-      "id": "P06",
-      "track": "partner",
-      "date": "2026-12-11",
-      "title": "Hermosa link confirmed for the Hermosa Valley View PTO ask",
-      "owner": "Macy",
-      "lead": "Needed before outreach to Hermosa partners.",
-      "tommy": false,
-      "status": "Not Started",
-      "notes": ""
-    },
-    {
-      "id": "R02",
-      "track": "reg",
-      "date": "2026-12-11",
-      "title": "Hermosa nudge #1 if no reply",
-      "owner": "Macy",
-      "lead": "",
-      "tommy": false,
-      "status": "Not Started",
-      "notes": ""
+      "kind": "todo"
     },
     {
       "id": "E02",
@@ -372,35 +366,26 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "date": "2026-12-12",
       "title": "South Bay Surf Series first contest (BeachSports commercials on the live-stream)",
       "owner": "Macy",
-      "lead": "Commercials go through Blackline if Tommy approves. Existing videos are the backup.",
+      "lead": "El Porto, Sat 7:30 AM (Event #1, presented by Jack's Surfboards). Commercials go through Blackline if Tommy approves. Existing videos are the backup.",
       "tommy": false,
       "status": "Not Started",
       "notes": "",
-      "key": true
-    },
-    {
-      "id": "P07",
-      "track": "partner",
-      "date": "2026-12-14",
-      "title": "Tommy approves Mickey's deliverables + the Spyder pitch",
-      "owner": "Tommy",
-      "lead": "",
-      "tommy": true,
-      "status": "Not Started",
-      "notes": "",
-      "key": true
+      "key": true,
+      "contentOpportunity": true,
+      "kind": "fixed"
     },
     {
       "id": "P08",
       "track": "partner",
-      "date": "2026-12-14",
+      "date": "2027-04-12",
       "title": "Submit PeachJar flyer to districts",
       "owner": "Macy",
-      "lead": "Confirm each district's approval lead time so it lands after winter break. Copy says registration opens Jan 1.",
+      "lead": "Flyers only run 30 days after submitting, so this is timed for closer to summer (about Apr 12 – May 12). Confirm each district's approval lead time and submit early enough to land on this date.",
       "tommy": false,
       "status": "Not Started",
       "notes": "",
-      "assumed": true
+      "assumed": true,
+      "kind": "todo"
     },
     {
       "id": "P09",
@@ -413,18 +398,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "status": "Not Started",
       "notes": "",
       "end": "2026-12-18",
-      "key": true
-    },
-    {
-      "id": "E03",
-      "track": "events",
-      "date": "2026-12-15",
-      "title": "Ask Tommy for the 2027 SBBC contest schedule",
-      "owner": "Macy",
-      "lead": "Tommy runs the SBBC website. Needed to place contests and avoid the Kickoff Night date.",
-      "tommy": false,
-      "status": "Not Started",
-      "notes": ""
+      "key": true,
+      "kind": "todo"
     },
     {
       "id": "P10",
@@ -436,18 +411,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "tommy": false,
       "status": "Not Started",
       "notes": "",
-      "key": true
-    },
-    {
-      "id": "R03",
-      "track": "reg",
-      "date": "2026-12-15",
-      "title": "Hermosa nudge #2 by phone",
-      "owner": "Macy",
-      "lead": "",
-      "tommy": false,
-      "status": "Not Started",
-      "notes": ""
+      "key": true,
+      "kind": "fixed"
     },
     {
       "id": "P11",
@@ -459,7 +424,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "tommy": false,
       "status": "Not Started",
       "notes": "",
-      "key": true
+      "key": true,
+      "kind": "fixed"
     },
     {
       "id": "P12",
@@ -470,7 +436,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "lead": "",
       "tommy": false,
       "status": "Not Started",
-      "notes": ""
+      "notes": "",
+      "kind": "todo"
     },
     {
       "id": "P13",
@@ -481,43 +448,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "lead": "Marked 'Agreed' (Redondo). Scope still to define.",
       "tommy": false,
       "status": "Not Started",
-      "notes": ""
-    },
-    {
-      "id": "R04",
-      "track": "reg",
-      "date": "2026-12-18",
-      "title": "Hermosa registration link + open date confirmed (hard deadline)",
-      "owner": "Macy",
-      "lead": "12 days of buffer before the Dec 30 pre-flight.",
-      "tommy": false,
-      "status": "Not Started",
       "notes": "",
-      "key": true
-    },
-    {
-      "id": "R05",
-      "track": "reg",
-      "date": "2026-12-18",
-      "title": "Summer 2027 sessions and prices live in the admin app",
-      "owner": "Jenn",
-      "lead": "Tommy approves pricing. Session setup is not Macy's job; she needs a yes that it is live. Date is an assumption.",
-      "tommy": true,
-      "status": "Not Started",
-      "notes": "",
-      "assumed": true,
-      "key": true
-    },
-    {
-      "id": "R06",
-      "track": "reg",
-      "date": "2026-12-18",
-      "title": "December review: what worked, what to cut, what to change",
-      "owner": "Macy",
-      "lead": "45 min. Check partner pipeline and launch readiness.",
-      "tommy": false,
-      "status": "Not Started",
-      "notes": ""
+      "kind": "todo"
     },
     {
       "id": "P14",
@@ -529,7 +461,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "tommy": false,
       "status": "Not Started",
       "notes": "",
-      "end": "2027-01-03"
+      "end": "2027-01-03",
+      "kind": "todo"
     },
     {
       "id": "R07",
@@ -541,7 +474,10 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "tommy": false,
       "status": "Not Started",
       "notes": "",
-      "end": "2026-12-23"
+      "end": "2026-12-23",
+      "campWeek": true,
+      "campLabel": "Break camps (Dec 21–23)",
+      "kind": "fixed"
     },
     {
       "id": "P15",
@@ -552,19 +488,23 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "lead": "",
       "tommy": false,
       "status": "Not Started",
-      "notes": ""
+      "notes": "",
+      "kind": "todo"
     },
     {
       "id": "R08",
       "track": "reg",
       "date": "2026-12-28",
-      "title": "Break camps Dec 28–30 + re-check the Hermosa link",
+      "title": "Break camps Dec 28–30",
       "owner": "Jenn",
-      "lead": "Re-check, not a new ask: confirm the City link is still correct.",
+      "lead": "",
       "tommy": false,
       "status": "Not Started",
       "notes": "",
-      "end": "2026-12-30"
+      "end": "2026-12-30",
+      "campWeek": true,
+      "campLabel": "Break camps (Dec 28–30)",
+      "kind": "fixed"
     },
     {
       "id": "P16",
@@ -575,31 +515,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "lead": "",
       "tommy": false,
       "status": "Not Started",
-      "notes": ""
-    },
-    {
-      "id": "R09",
-      "track": "reg",
-      "date": "2026-12-30",
-      "title": "Pre-flight: test registration end to end, test emails, check every link incl. Hermosa",
-      "owner": "Macy",
-      "lead": "Fix window is Dec 30–31.",
-      "tommy": false,
-      "status": "Not Started",
       "notes": "",
-      "key": true
-    },
-    {
-      "id": "R10",
-      "track": "reg",
-      "date": "2026-12-31",
-      "title": "Final go / no-go with Tommy",
-      "owner": "Tommy + Macy",
-      "lead": "Tommy gives the final green light on launch.",
-      "tommy": true,
-      "status": "Not Started",
-      "notes": "",
-      "key": true
+      "kind": "todo"
     },
     {
       "id": "P17",
@@ -611,21 +528,23 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "tommy": false,
       "status": "Not Started",
       "notes": "",
-      "key": true
+      "key": true,
+      "kind": "todo"
     },
     {
       "id": "R11",
-      "track": "reg",
+      "track": "",
       "date": "2027-01-01",
-      "title": "REGISTRATION LAUNCH, 9:00 AM",
+      "title": "REGISTRATION LIVE JAN 1st",
       "owner": "Macy",
-      "lead": "8:30 verify registration + Hermosa link are live. 9:00 launch email. 9:15 social. Jan 1 is a holiday: confirm who answers parent questions and whether City of Hermosa staff are reachable.",
+      "lead": "8:30 verify registration is live. 9:00 launch email. 9:15 social. Jan 1 is a holiday: confirm who answers parent questions.",
       "tommy": true,
       "status": "Not Started",
       "notes": "",
       "anchor": true,
-      "label": "Registration launch",
-      "key": true
+      "label": "Registration live",
+      "key": true,
+      "kind": "fixed"
     },
     {
       "id": "P18",
@@ -636,18 +555,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "lead": "PTA newsletter shares expected the week of Jan 4–8.",
       "tommy": false,
       "status": "Not Started",
-      "notes": ""
-    },
-    {
-      "id": "R12",
-      "track": "reg",
-      "date": "2027-01-04",
-      "title": "First results check: registrations, clicks, broken links",
-      "owner": "Macy",
-      "lead": "Move the recurring Friday check from Jan 1 to Mon Jan 4.",
-      "tommy": false,
-      "status": "Not Started",
-      "notes": ""
+      "notes": "",
+      "kind": "todo"
     },
     {
       "id": "P19",
@@ -658,7 +567,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "lead": "Already on your calendar.",
       "tommy": false,
       "status": "Not Started",
-      "notes": ""
+      "notes": "",
+      "kind": "todo"
     },
     {
       "id": "E04",
@@ -671,7 +581,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "status": "Not Started",
       "notes": "",
       "assumed": true,
-      "key": true
+      "key": true,
+      "kind": "todo"
     },
     {
       "id": "P20",
@@ -682,7 +593,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "lead": "",
       "tommy": false,
       "status": "Not Started",
-      "notes": ""
+      "notes": "",
+      "kind": "fixed"
     },
     {
       "id": "R13",
@@ -693,7 +605,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "lead": "Confirm which other programs run.",
       "tommy": false,
       "status": "Not Started",
-      "notes": ""
+      "notes": "",
+      "kind": "fixed"
     },
     {
       "id": "P21",
@@ -704,18 +617,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "lead": "Pizza Fridays already decided.",
       "tommy": false,
       "status": "Not Started",
-      "notes": ""
-    },
-    {
-      "id": "R14",
-      "track": "reg",
-      "date": "2027-01-29",
-      "title": "January review",
-      "owner": "Macy",
-      "lead": "45 min. Email by segment, Search by program, partner pipeline.",
-      "tommy": false,
-      "status": "Not Started",
-      "notes": ""
+      "notes": "",
+      "kind": "todo"
     },
     {
       "id": "E05",
@@ -728,7 +631,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "status": "Not Started",
       "notes": "",
       "assumed": true,
-      "key": true
+      "key": true,
+      "kind": "todo"
     },
     {
       "id": "R15",
@@ -740,7 +644,10 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "tommy": false,
       "status": "Not Started",
       "notes": "",
-      "end": "2027-02-19"
+      "end": "2027-02-19",
+      "campWeek": true,
+      "campLabel": "Presidents' Week camps (Feb 15–19)",
+      "kind": "fixed"
     },
     {
       "id": "E08",
@@ -751,19 +658,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "lead": "Passive booth rentals are off the table. Revisit only if a partner offers an interactive activation.",
       "tommy": false,
       "status": "Not Started",
-      "notes": ""
-    },
-    {
-      "id": "R16",
-      "track": "reg",
-      "date": "2027-02-26",
-      "title": "February review + go / no-go on March spend",
-      "owner": "Macy + Tommy",
-      "lead": "Which partners produced registrations? Decide on collab-only events and parked brands.",
-      "tommy": true,
-      "status": "Not Started",
       "notes": "",
-      "key": true
+      "kind": "todo"
     },
     {
       "id": "P22",
@@ -775,7 +671,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "tommy": false,
       "status": "Not Started",
       "notes": "",
-      "key": true
+      "key": true,
+      "kind": "todo"
     },
     {
       "id": "P23",
@@ -787,7 +684,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "tommy": false,
       "status": "Not Started",
       "notes": "",
-      "assumed": true
+      "assumed": true,
+      "kind": "todo"
     },
     {
       "id": "E09",
@@ -800,7 +698,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "status": "Not Started",
       "notes": "",
       "assumed": true,
-      "key": true
+      "key": true,
+      "kind": "fixed"
     },
     {
       "id": "E10",
@@ -813,7 +712,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "status": "Not Started",
       "notes": "",
       "assumed": true,
-      "key": true
+      "key": true,
+      "kind": "todo"
     },
     {
       "id": "E11",
@@ -826,18 +726,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "status": "Not Started",
       "notes": "",
       "assumed": true,
-      "key": true
-    },
-    {
-      "id": "R17",
-      "track": "reg",
-      "date": "2027-03-26",
-      "title": "March review",
-      "owner": "Macy",
-      "lead": "Which tabling events and partners produced registrations? Decide the April light-weeks push.",
-      "tommy": false,
-      "status": "Not Started",
-      "notes": ""
+      "key": true,
+      "kind": "fixed"
     },
     {
       "id": "R18",
@@ -850,7 +740,10 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "status": "Not Started",
       "notes": "",
       "end": "2027-04-09",
-      "assumed": true
+      "assumed": true,
+      "campWeek": true,
+      "campLabel": "Spring break camps (Apr 5–9)",
+      "kind": "fixed"
     },
     {
       "id": "E12",
@@ -861,7 +754,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "lead": "",
       "tommy": false,
       "status": "Not Started",
-      "notes": ""
+      "notes": "",
+      "kind": "todo"
     },
     {
       "id": "E13",
@@ -873,18 +767,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "tommy": false,
       "status": "Not Started",
       "notes": "",
-      "assumed": true
-    },
-    {
-      "id": "R19",
-      "track": "reg",
-      "date": "2027-04-30",
-      "title": "April review",
-      "owner": "Macy",
-      "lead": "",
-      "tommy": false,
-      "status": "Not Started",
-      "notes": ""
+      "assumed": true,
+      "kind": "fixed"
     },
     {
       "id": "E14",
@@ -898,7 +782,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "notes": "",
       "anchor": true,
       "label": "Spyder Kickoff Night",
-      "key": true
+      "key": true,
+      "kind": "fixed"
     },
     {
       "id": "E15",
@@ -909,18 +794,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "lead": "",
       "tommy": false,
       "status": "Not Started",
-      "notes": ""
-    },
-    {
-      "id": "R20",
-      "track": "reg",
-      "date": "2027-05-28",
-      "title": "May review: half-day look-back before camps",
-      "owner": "Macy",
-      "lead": "Half-day, not 45 min.",
-      "tommy": false,
-      "status": "Not Started",
-      "notes": ""
+      "notes": "",
+      "kind": "todo"
     },
     {
       "id": "P24",
@@ -932,7 +807,8 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "tommy": false,
       "status": "Not Started",
       "notes": "",
-      "end": "2027-08-27"
+      "end": "2027-08-27",
+      "kind": "todo"
     },
     {
       "id": "R21",
@@ -946,18 +822,101 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       "notes": "",
       "anchor": true,
       "label": "Summer camps start",
-      "key": true
+      "key": true,
+      "campWeek": true,
+      "campLabel": "Summer camps (start Jun 7)",
+      "kind": "fixed"
     },
     {
-      "id": "R22",
-      "track": "reg",
-      "date": "2027-06-21",
-      "title": "Light week: Jun 21",
+      "id": "E16",
+      "track": "events",
+      "date": "2027-01-23",
+      "title": "SBBC Surf Series #2: Dive N' Surf, Torrance Beach",
       "owner": "Macy",
-      "lead": "Check enrollment vs last year in the March review and push if behind.",
+      "contentOpportunity": true,
+      "lead": "Sat 7:30 AM. Date from southbayboardriders.org. Decide whether to attend when choosing contests on Jan 15.",
       "tommy": false,
       "status": "Not Started",
-      "notes": ""
+      "notes": "",
+      "kind": "fixed"
+    },
+    {
+      "id": "E17",
+      "track": "events",
+      "date": "2027-02-06",
+      "title": "SBBC Surf Series #3: Wave Rave, El Porto",
+      "owner": "Macy",
+      "contentOpportunity": true,
+      "lead": "Sat 7:30 AM. Date from southbayboardriders.org. Decide whether to attend when choosing contests on Jan 15.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "kind": "fixed"
+    },
+    {
+      "id": "E18",
+      "track": "events",
+      "date": "2027-02-27",
+      "title": "SBBC Surf Series #4: Riviera Mexican Grill, Torrance Beach",
+      "owner": "Macy",
+      "contentOpportunity": true,
+      "lead": "Sat 7:30 AM. Date from southbayboardriders.org. Decide whether to attend when choosing contests on Jan 15.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "kind": "fixed"
+    },
+    {
+      "id": "E19",
+      "track": "events",
+      "date": "2027-03-06",
+      "title": "SBBC Surf Series #5: E.T. Surfboards, El Porto",
+      "owner": "Macy",
+      "contentOpportunity": true,
+      "lead": "Sat 7:30 AM. Date from southbayboardriders.org. Decide whether to attend when choosing contests on Jan 15. Same day as the Local Anchor Camp Fair placeholder (Mar 6).",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "kind": "fixed"
+    },
+    {
+      "id": "E20",
+      "track": "events",
+      "date": "2027-04-17",
+      "title": "SBBC Surf Series #6: El Porto Surf Shop, El Porto",
+      "owner": "Macy",
+      "contentOpportunity": true,
+      "lead": "Sat 7:30 AM. Date from southbayboardriders.org. Decide whether to attend when choosing contests on Jan 15.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "kind": "fixed"
+    },
+    {
+      "id": "E21",
+      "track": "events",
+      "date": "2027-04-25",
+      "title": "SBBC Surf Series #7: Riviera Mexican Cantina, Hermosa Beach",
+      "owner": "Macy",
+      "contentOpportunity": true,
+      "lead": "Sun 7:30 AM. Date from southbayboardriders.org. Decide whether to attend when choosing contests on Jan 15.",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "kind": "fixed"
+    },
+    {
+      "id": "E22",
+      "track": "events",
+      "date": "2027-05-08",
+      "title": "SBBC Surf Series #8: Spyder Surf, Manhattan Beach",
+      "owner": "Macy",
+      "contentOpportunity": true,
+      "lead": "Sat 7:30 AM. Date from southbayboardriders.org. Decide whether to attend when choosing contests on Jan 15. Presented by Spyder Surf, 6 days before the Summer Kickoff Night (May 14).",
+      "tommy": false,
+      "status": "Not Started",
+      "notes": "",
+      "kind": "fixed"
     }
   ]
 }
@@ -968,7 +927,7 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
   "use strict";
   var DATA = JSON.parse(document.getElementById('roadmap-data').textContent);
   var TRACKS = DATA.tracks, TASKS = DATA.tasks;
-  var STATUSES = ['Not Started','In Progress','Needs Tommy Sign-Off','Live','Done'];
+  var STATUSES = ['Not Started','In Progress','Live','Done'];
   var STORE_KEY = 'beachsports-roadmap-v2';
   var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -978,10 +937,20 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
     {id:'2027-04',label:'Apr',long:'April'},{id:'2027-05',label:'May',long:'May'},
     {id:'2027-06',label:'Jun',long:'June'}
   ];
-  var TILE_BG = ['#FBAC2B','#10B48A','#F37730','#FF1E42'];
-  var TILE_FG = ['#1A1A1A','#1A1A1A','#1A1A1A','#1A1A1A'];
   var trackById = {}; TRACKS.forEach(function(t){trackById[t.id]=t;});
-  var used = {}; TASKS.forEach(function(t){used[t.track]=true;});
+  var NO_TRACK = {id:'',name:'',color:'#FFFDF6'};
+  function trOf(t){ return trackById[t.track] || NO_TRACK; }
+
+  /* ---- Automated pre-camp milestones ----
+     Any task with "campWeek": true gets two linked tasks LEAD days before its start date.
+     Rules live in meta.autoMilestones (edit there); these are the fallbacks. */
+  var AUTO = (DATA.meta && DATA.meta.autoMilestones) || {};
+  var LEAD = AUTO.leadDays != null ? Number(AUTO.leadDays) : 7;
+  var AUTO_ITEMS = (AUTO.items && AUTO.items.length) ? AUTO.items : [
+    {suffix:'EM',track:'email',owner:'Macy',title:'Registration reminder email: {camp}',lead:'Auto-added {days} days before the camp week. Send the registration reminder: dates, spots left, how to register.'},
+    {suffix:'SM',track:'social',owner:'Macy',title:'Social media posts: {camp}',lead:'Auto-added {days} days before the camp week. Schedule the posts that lead into it (fits the Mon / Wed / Fri rhythm): dates, spots left, how to register.'}
+  ];
+  var SEED = DATA.generatedOverrides || {};
 
   var mem = {};
   function loadStore(){
@@ -990,7 +959,7 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
   }
   var state = {
     over: loadStore(), month:'all', hideDone:false, openId:null, exportMode:'summary',
-    tracks: new Set(TRACKS.filter(function(t){return used[t.id];}).map(function(t){return t.id;}))
+    tracks: new Set()
   };
   function saveStore(){ mem = state.over; try{ window.localStorage.setItem(STORE_KEY, JSON.stringify(state.over)); }catch(e){} }
 
@@ -1000,6 +969,7 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
   function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
   function fmt(s){ var d=pd(s); return MON[d.getMonth()]+' '+d.getDate(); }
   function fmtLong(s){ var d=pd(s); return DOW[d.getDay()]+', '+MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear(); }
+  function addDays(s,n){ var d=pd(s); d.setDate(d.getDate()+n); return iso(d); }
   function range(t){
     if(!t.end || t.end===t.date) return fmt(t.date);
     var a=pd(t.date), b=pd(t.end);
@@ -1014,30 +984,49 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
   function isBlue(){ return false; }
   function toast(msg){ var el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){el.classList.remove('show');},2000); }
 
-  function visible(t){ if(!state.tracks.has(t.track)) return false; if(state.hideDone && t.status==='Done') return false; return true; }
-  function all(){ return TASKS.map(eff); }
+  /* generated (linked) tasks, rebuilt from the current camp-week dates every render */
+  function campName(p){ return p.campLabel || p.title; }
+  function gens(){
+    var out=[];
+    TASKS.forEach(function(b){
+      var p=eff(b); if(!p.campWeek) return;
+      AUTO_ITEMS.forEach(function(it){
+        if(!trackById[it.track]) return;
+        var id=b.id+'-'+it.suffix, name=campName(p);
+        var g={id:id,track:it.track,date:addDays(p.date,-LEAD),
+          title:String(it.title).replace('{camp}',name),owner:it.owner||'Macy',
+          lead:String(it.lead||'').replace('{camp}',name).replace('{days}',LEAD),
+          tommy:false,status:'Not Started',notes:'',auto:true,kind:'todo',parent:b.id};
+        out.push(Object.assign(g, SEED[id]||{}));
+      });
+    });
+    return out;
+  }
+  function baseList(){ return TASKS.concat(gens()); }
+  function baseById(id){ var l=baseList(); for(var i=0;i<l.length;i++) if(l[i].id===id) return l[i]; return null; }
+
+  var used = {}, seen = {};
+  function refreshUsed(){
+    used = {}; baseList().forEach(function(t){ if(t.track) used[t.track]=true; });
+    Object.keys(used).forEach(function(k){ if(!seen[k]){ seen[k]=true; state.tracks.add(k); } });
+  }
+
+  function visible(t){ if(t.track && !state.tracks.has(t.track)) return false; if(state.hideDone && t.status==='Done') return false; return true; }
+  function all(){ return baseList().map(eff); }
   function sortFn(a,b){ if(a.date!==b.date) return a.date<b.date?-1:1; if(!!a.anchor!==!!b.anchor) return a.anchor?-1:1; return a.id<b.id?-1:1; }
 
   function renderHero(){
-    var list = all().filter(function(t){return t.anchor;}).sort(sortFn), h='';
-    list.forEach(function(t,i){
-      h += '<button class="tile'+(t.id==='R11'?' big':'')+'" data-open="'+esc(t.id)+'" style="--bg:'+TILE_BG[i%4]+';--fg:'+TILE_FG[i%4]+'">'+
-        '<div class="lbl">'+esc(t.label||t.title)+'</div><div class="dt">'+esc(fmt(t.date))+'</div><div class="cd">'+esc(cdText(t.date))+'</div></button>';
-    });
-    document.getElementById('tiles').innerHTML = h;
-    var pend = all().filter(function(t){return t.tommy && t.status!=='Done';}).sort(sortFn);
-    document.getElementById('tommyCount').innerHTML = pend.length+'<small>pending</small>';
     var todayIso = iso(TODAY);
-    var nxt = pend.filter(function(t){return t.date>=todayIso;}).slice(0,3), th='';
-    if(!nxt.length) th='<li class="note">All caught up.</li>';
-    nxt.forEach(function(t){ th+='<li><button data-open="'+esc(t.id)+'"><span class="d">'+esc(fmt(t.date))+'</span><span>'+esc(t.title)+'</span></button></li>'; });
-    document.getElementById('tommyList').innerHTML = th;
+    var nxt = all().filter(function(t){return t.status!=='Done' && t.date>=todayIso;}).sort(sortFn).slice(0,5), h='';
+    if(!nxt.length) h='<li class="note">All caught up.</li>';
+    nxt.forEach(function(t){ h+='<li><button data-open="'+esc(t.id)+'"><span class="d">'+esc(fmt(t.date))+'</span><span>'+esc(t.title)+'</span><span class="cd">'+esc(cdText(t.date))+'</span></button></li>'; });
+    document.getElementById('nextList').innerHTML = h;
   }
   function renderPills(){
     var h='';
     TRACKS.forEach(function(t){
       if(used[t.id]){
-        h += '<button class="pill" style="--c:'+t.color+';--t:'+(isBlue(t.id)?'#fff':'#1A1A1A')+'" data-track="'+t.id+'" aria-pressed="'+state.tracks.has(t.id)+'"><span class="dot"></span>'+esc(t.name)+'</button>';
+        h += '<button class="pill" style="--c:'+t.color+';--t:'+(isBlue(t.id)?'#fff':'#18220F')+'" data-track="'+t.id+'" aria-pressed="'+state.tracks.has(t.id)+'"><span class="dot"></span>'+esc(t.name)+'</button>';
       } else {
         h += '<span class="pill soon" style="--c:'+t.color+'" title="Not built yet"><span class="dot"></span>'+esc(t.name)+' <small>soon</small></span>';
       }
@@ -1051,13 +1040,13 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
     document.getElementById('tabs').innerHTML = h;
   }
   function rowHTML(t){
-    return '<button class="mrow'+(t.status==='Done'?' done':'')+'" data-open="'+esc(t.id)+'" style="--c:'+trackById[t.track].color+'"><span class="d">'+esc(fmt(t.date))+'</span><span class="t">'+esc(t.title)+(t.tommy?' <span class="tag tommy">Tommy</span>':'')+'</span></button>';
+    return '<button class="mrow'+(t.status==='Done'?' done':'')+'" data-open="'+esc(t.id)+'" style="--c:'+trOf(t).color+'"><span class="d">'+esc(fmt(t.date))+(t.contentOpportunity?'<span class="opp"><span class="dot"></span>Content opp</span>':'')+'</span><span class="t">'+esc(t.title)+'</span></button>';
   }
   function renderAll(){
     var tasks = all().filter(visible).sort(sortFn), h='<div class="mgrid">';
     MONTHS.forEach(function(m){
       var inM = tasks.filter(function(t){return monthOf(t.date)===m.id;});
-      var keyed = inM.filter(function(t){return t.key||t.anchor||t.tommy;}), shown = keyed.slice(0,8), rest = inM.length-shown.length;
+      var keyed = inM.filter(function(t){return t.key||t.anchor;}), shown = keyed.slice(0,8), rest = inM.length-shown.length;
       h += '<section class="mcol"><h3><span>'+esc(m.long)+'</span><button data-month="'+m.id+'">'+inM.length+' items →</button></h3>';
       if(!inM.length) h+='<div class="more">Nothing scheduled with these filters.</div>';
       shown.forEach(function(t){ h+=rowHTML(t); });
@@ -1066,50 +1055,106 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
     });
     return h+'</div>';
   }
-  function cardHTML(t){
-    var tr=trackById[t.track];
-    var tags='<span class="tag track'+(isBlue(t.track)?' blue':'')+'" style="--c:'+tr.color+'">'+esc(tr.name)+'</span>';
-    if(t.owner) tags+='<span class="tag">'+esc(t.owner)+'</span>';
-    if(t.tommy) tags+='<span class="tag tommy">Tommy approval needed</span>';
-    if(t.status!=='Not Started') tags+='<span class="tag st-'+slug(t.status)+'">'+esc(t.status)+'</span>';
-    if(t.assumed) tags+='<span class="tag assumed">Assumed date</span>';
-    return '<article class="card'+(t.status==='Done'?' done':'')+'" tabindex="0" data-open="'+esc(t.id)+'">'+
+  function kindOf(t){ return t.kind==='fixed' ? 'fixed' : 'todo'; }
+  var MONTH_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function todoHTML(t){
+    var tr=trOf(t), hint = t.auto ? 'Auto · '+LEAD+'d before' : range(t);
+    return '<li class="td'+(t.status==='Done'?' done':'')+(t.auto?' auto':'')+(kindOf(t)==='fixed'?' fixed':'')+'" draggable="true" data-drag="'+esc(t.id)+'" data-open="'+esc(t.id)+'" tabindex="0" style="--c:'+tr.color+'">'+
       '<input type="checkbox" data-check="'+esc(t.id)+'" aria-label="Mark done"'+(t.status==='Done'?' checked':'')+'>'+
-      '<div class="body"><div class="date">'+esc(range(t))+'</div><div class="title">'+esc(t.title)+'</div><div class="tags">'+tags+'</div></div></article>';
+      '<div class="tb"><div class="tt">'+esc(t.title)+'</div><div class="tm"><span class="cdot" style="--c:'+tr.color+'" title="'+esc(tr.name||'No category')+'"></span>'+
+      (t.owner?'<span>'+esc(t.owner)+'</span>':'')+'<span class="hint">'+esc(hint)+'</span>'+(t.contentOpportunity?'<span class="cdot co" title="Content opp"></span>':'')+'</div></div></li>';
+  }
+  function chipHTML(it){
+    var t=it.p.t, fixed=it.p.fixed, tr=trOf(t);
+    var cls='chip '+(fixed?'fixed':'todo')+(t.status==='Done'?' done':'')+(t.auto?' auto':'')+(it.cl?' cl':'')+(it.cr?' cr':'');
+    return '<div class="'+cls+'" data-open="'+esc(t.id)+'" tabindex="0"'+' draggable="true" data-drag="'+esc(t.id)+'"'+
+      ' style="grid-column:'+(it.a+1)+' / '+(it.b+2)+';grid-row:'+(it.lane+2)+';--c:'+tr.color+'" title="'+esc(t.title)+'">'+
+      '<input type="checkbox" data-check="'+esc(t.id)+'" aria-label="Mark done"'+(t.status==='Done'?' checked':'')+'>'+
+      (fixed?'':'<span class="cdot" style="--c:'+tr.color+'" title="'+esc(tr.name||'No category')+'"></span>')+
+      '<span class="ct">'+esc(t.title)+'</span>'+(t.contentOpportunity?'<span class="cdot co" title="Content opp"></span>':'')+
+      '<button class="x" data-unsched="'+esc(t.id)+'" title="Send back to To-Dos" aria-label="Unschedule">×</button></div>';
   }
   function renderMonth(){
-    var tasks = all().filter(visible).filter(function(t){return monthOf(t.date)===state.month;}).sort(sortFn);
-    if(!tasks.length) return '<div class="empty-state">Nothing in this month with the current filters.</div>';
-    var weeks={}, order=[];
-    tasks.forEach(function(t){ var w=weekStart(t.date); if(!weeks[w]){weeks[w]=[];order.push(w);} weeks[w].push(t); });
-    return order.map(function(w){ return '<section class="week"><h4>Week of '+esc(fmt(w))+'</h4><div class="cards">'+weeks[w].map(cardHTML).join('')+'</div></section>'; }).join('');
-  }
-  function renderLegend(){
-    document.getElementById('legend').innerHTML = '<b>Tracks 1 and 2</b> are locked. Paid Ads, Email &amp; Local SEO and Organic Social come next. <span class="tag assumed">Assumed date</span> marks a date or lead time to confirm.';
+    var mo=state.month, y=+mo.slice(0,4), m=+mo.slice(5,7);
+    var first=new Date(y,m-1,1,12), last=new Date(y,m,0,12), firstIso=iso(first), lastIso=iso(last), todayIso=iso(TODAY);
+    var tasks = all().filter(visible).filter(function(t){return monthOf(t.date)===mo;}).sort(sortFn);
+    var placed=[], todos=[];
+    tasks.forEach(function(t){
+      if(kindOf(t)==='fixed' && !t.parked) placed.push({t:t,s:t.date,e:(t.end&&t.end>t.date)?t.end:t.date,fixed:true});
+      else if(kindOf(t)==='fixed') todos.push(t);
+      else if(t.sched && monthOf(t.sched)===mo) placed.push({t:t,s:t.sched,e:t.sched,fixed:false});
+      else todos.push(t);
+    });
+    var side = '<aside class="todo" id="todoPanel" aria-label="To-Dos"><div class="todo-h"><h3>To-Dos<span class="n">'+todos.length+'</span></h3><button class="lnk" data-resetsched>Reset schedule</button></div>'+
+      '<p class="todo-sub">Drag a to-do onto a day to schedule it.</p><ul class="todo-list">'+
+      (todos.length ? todos.map(todoHTML).join('') : '<li class="todo-empty">Nothing left to schedule.</li>')+'</ul></aside>';
+    var start=new Date(first); start.setDate(1-first.getDay());
+    var cur=iso(start), weeks='';
+    while(cur<=lastIso){
+      var days=[]; for(var i=0;i<7;i++) days.push(addDays(cur,i));
+      var its=[];
+      placed.forEach(function(p){
+        var s=p.s<firstIso?firstIso:p.s, e=p.e>lastIso?lastIso:p.e;
+        if(e<days[0]||s>days[6]) return;
+        var cs=s<days[0]?days[0]:s, ce=e>days[6]?days[6]:e;
+        its.push({p:p,a:days.indexOf(cs),b:days.indexOf(ce),cl:s<days[0],cr:e>days[6]});
+      });
+      its.sort(function(x,y){ var sx=x.b-x.a, sy=y.b-y.a; if(sx!==sy) return sy-sx; if(x.a!==y.a) return x.a-y.a; return x.p.t.id<y.p.t.id?-1:1; });
+      var lanes=[];
+      its.forEach(function(it){
+        for(var L=0;;L++){
+          if(!lanes[L]) lanes[L]=[0,0,0,0,0,0,0];
+          var ok=true, c; for(c=it.a;c<=it.b;c++) if(lanes[L][c]) ok=false;
+          if(ok){ for(c=it.a;c<=it.b;c++) lanes[L][c]=1; it.lane=L; break; }
+        }
+      });
+      var cells=days.map(function(d,i){
+        var out = d<firstIso||d>lastIso;
+        return '<div class="dn'+(out?' out':'')+(d===todayIso?' today':'')+'" style="grid-column:'+(i+1)+'"><span>'+pd(d).getDate()+'</span></div>';
+      }).join('');
+      weeks += '<div class="wk" data-w="'+cur+'"><div class="wk-grid">'+cells+its.map(chipHTML).join('')+'</div></div>';
+      cur=addDays(cur,7);
+    }
+    var cal = '<section class="cal" aria-label="Calendar"><div class="cal-in"><h3 class="cal-title">'+MONTH_LONG[m-1]+' '+y+'</h3><div class="dow">'+DOW.map(function(d){return '<div>'+d+'</div>';}).join('')+'</div>'+weeks+'</div></section>';
+    return '<div class="ws">'+side+cal+'</div>';
   }
   function renderMain(){ document.getElementById('main').innerHTML = state.month==='all' ? renderAll() : renderMonth(); }
   function renderFooter(){
-    var n=Object.keys(state.over).length, r=DATA.meta&&DATA.meta.rhythm?DATA.meta.rhythm:'';
-    document.getElementById('footer').textContent = r+(n?' · '+n+' task'+(n>1?'s':'')+' edited in this browser.':'');
-    document.getElementById('sub').textContent = TASKS.length+' milestones across Registration, Partnerships and Live Events. Click any card for the details. Your edits save automatically in this browser.';
+    var ids={}; baseList().forEach(function(t){ids[t.id]=true;});
+    var n=Object.keys(state.over).filter(function(k){return ids[k];}).length, r=DATA.meta&&DATA.meta.rhythm?DATA.meta.rhythm:'';
+    document.getElementById('footer').textContent = n ? n+' task'+(n>1?'s':'')+' edited in this browser.' : '';
   }
-  function renderAllViews(){ renderHero(); renderPills(); renderTabs(); renderLegend(); renderMain(); renderFooter(); }
+  function renderAllViews(){ refreshUsed(); renderHero(); renderPills(); renderTabs(); renderMain(); renderFooter(); }
 
   function openDrawer(id,quiet){
-    var base = TASKS.filter(function(t){return t.id===id;})[0]; if(!base) return;
-    var t = eff(base), tr = trackById[t.track];
+    var base = baseById(id); if(!base) return;
+    var t = eff(base), tr = trOf(t);
     state.openId = id;
     var dr = document.getElementById('drawer');
     var statusOpts = STATUSES.map(function(s){return '<option'+(s===t.status?' selected':'')+'>'+esc(s)+'</option>';}).join('');
-    var tags = '<span class="tag">'+esc(tr.name)+'</span>'+(t.assumed?' <span class="tag assumed">Assumed date</span>':'')+(t.tommy?' <span class="tag tommy">Tommy approval needed</span>':'');
+    var tags = (tr.name?'<span class="tag">'+esc(tr.name)+'</span>':'')+(t.auto?' <span class="tag auto">↳ Auto-added</span>':'')+(t.campWeek?' <span class="tag camp">Camp week</span>':'')+(t.assumed?' <span class="tag assumed">Assumed date</span>':'')+(t.contentOpportunity?' <span class="tag"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tomato);border:2px solid var(--ink);margin-right:5px"></span>CONTENT OPP</span>':'');
     var endNote = t.end ? '<div class="note">Runs through '+esc(fmtLong(t.end))+'.</div>' : '';
+    var linked = '';
+    if(t.auto){
+      var pb = baseById(t.parent), p = pb ? eff(pb) : null;
+      if(p) linked = '<div class="field"><label class="l">Linked to camp week</label><button class="linkrow" data-open="'+esc(p.id)+'"><span class="d">'+esc(fmt(p.date))+'</span><span>'+esc(p.title)+'</span></button><div class="note">Auto-added '+LEAD+' days before. The date follows the camp week unless you change it here.</div></div>';
+    } else {
+      var camp = '<label class="approval camp'+(t.campWeek?' on':'')+'"><input type="checkbox" id="f-camp"'+(t.campWeek?' checked':'')+'> Camp week: auto-add a registration reminder email + social posts '+LEAD+' days before</label>';
+      if(t.campWeek){
+        camp += '<div class="field"><label class="l" for="f-camplabel">Camp name used in the linked tasks</label><input type="text" id="f-camplabel" value="'+esc(t.campLabel||'')+'" placeholder="'+esc(t.title)+'"></div>';
+        var kids = all().filter(function(k){return k.parent===t.id;}).sort(sortFn);
+        if(kids.length) camp += '<div class="field"><label class="l">Auto-added milestones</label>'+kids.map(function(k){return '<button class="linkrow" data-open="'+esc(k.id)+'"><span class="d">'+esc(fmt(k.date))+'</span><span>'+esc(k.title)+'</span></button>';}).join('')+'</div>';
+      }
+      linked = camp;
+    }
     dr.innerHTML =
       '<header class="'+(isBlue(t.track)?'blue':'')+'" style="--c:'+tr.color+'"><button class="x" data-close aria-label="Close">×</button><div class="tags">'+tags+'</div><h2>'+esc(t.title)+'</h2></header>'+
       '<div class="scroll">'+
       '<div class="two"><div class="field"><label class="l" for="f-date">Target date</label><input type="date" id="f-date" value="'+esc(t.date)+'"></div>'+
       '<div class="field"><label class="l" for="f-status">Status</label><select id="f-status">'+statusOpts+'</select></div></div>'+endNote+
       '<div class="field"><label class="l" for="f-owner">Owner</label><input type="text" id="f-owner" value="'+esc(t.owner)+'"></div>'+
-      '<label class="approval'+(t.tommy?' on':'')+'"><input type="checkbox" id="f-tommy"'+(t.tommy?' checked':'')+'> Tommy approval needed (financial or final sign-off)</label>'+
+      '<div class="field"><label class="l" for="f-kind">Calendar placement</label><select id="f-kind"><option value="fixed"'+(kindOf(t)==='fixed'?' selected':'')+'>Fixed date (locked on the calendar)</option><option value="todo"'+(kindOf(t)==='todo'?' selected':'')+'>To-do (drag it onto a day)</option></select></div>'+
+      linked+
       (t.lead?'<div class="field"><label class="l">Lead time and notes</label><div class="lead">'+esc(t.lead)+'</div></div>':'')+
       '<div class="field"><label class="l" for="f-notes">Your notes</label><textarea id="f-notes" placeholder="Add a note, a link, or what changed">'+esc(t.notes||'')+'</textarea></div>'+
       '<div class="note">Changes save automatically in this browser. Use Export when you want to send updates back.</div>'+
@@ -1123,20 +1168,23 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
     var dr=document.getElementById('drawer'); dr.classList.remove('open'); dr.setAttribute('aria-hidden','true');
   }
   function setField(id,key,val){
-    var base = TASKS.filter(function(t){return t.id===id;})[0]; if(!base) return;
-    var o = Object.assign({}, state.over[id]||{});
-    if(val===base[key] || (key==='notes' && val==='' && !base.notes)) delete o[key]; else o[key]=val;
+    var base = baseById(id); if(!base) return;
+    var o = Object.assign({}, state.over[id]||{}), bv = base[key];
+    var same = (typeof val==='boolean') ? (!!val===!!bv) : (val===bv || (val==='' && bv==null));
+    if(same) delete o[key]; else o[key]=val;
     if(Object.keys(o).length) state.over[id]=o; else delete state.over[id];
     saveStore();
   }
 
   function changes(){
     var out=[];
-    TASKS.forEach(function(b){
+    baseList().forEach(function(b){
       var o=state.over[b.id]; if(!o) return; var parts=[];
       Object.keys(o).forEach(function(k){
         var from=b[k]==null?'':b[k], to=o[k], name=k;
         if(k==='tommy'){ from=b.tommy?'yes':'no'; to=o[k]?'yes':'no'; name='Tommy approval'; }
+        if(k==='campWeek'){ from=b.campWeek?'yes':'no'; to=o[k]?'yes':'no'; name='Camp week (auto reminder email + social posts)'; }
+        if(k==='campLabel'){ name='Camp name'; }
         if(k==='date'){ from=fmt(from); to=fmt(to); }
         parts.push(name+': '+(from===''?'(blank)':from)+' → '+(to===''?'(blank)':to));
       });
@@ -1146,6 +1194,12 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
   }
   function fullJson(){
     var copy = JSON.parse(JSON.stringify(DATA)); copy.tasks = TASKS.map(eff);
+    var go = {};
+    gens().forEach(function(g){
+      var m = Object.assign({}, SEED[g.id]||{}, state.over[g.id]||{});
+      if(Object.keys(m).length) go[g.id]=m;
+    });
+    if(Object.keys(go).length) copy.generatedOverrides = go; else delete copy.generatedOverrides;
     copy.meta.exportedAt = new Date().toISOString();
     return JSON.stringify(copy,null,2);
   }
@@ -1158,7 +1212,7 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
       note.textContent = c.length ? 'Paste this to Claude to update the master timeline.' : 'No edits yet. Change a date, status or note and it will show up here.';
       ta.value = c.length ? 'BeachSports roadmap updates ('+new Date().toLocaleDateString()+')\n\n'+c.join('\n') : '';
     } else {
-      note.textContent = 'The full timeline with your edits applied. Paste it back to Claude, or replace the JSON block at the bottom of the HTML file.';
+      note.textContent = 'The full timeline with your edits applied. Auto-added camp reminders are rebuilt from the camp-week flags, so only their edits are stored (generatedOverrides). Paste it back to Claude, or replace the JSON block at the bottom of the HTML file.';
       ta.value = fullJson();
     }
   }
@@ -1171,9 +1225,26 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
   document.addEventListener('click', function(e){
     var el = e.target, chk = el.closest && el.closest('[data-check]');
     if(chk){
-      var id = chk.getAttribute('data-check'), base = TASKS.filter(function(t){return t.id===id;})[0];
+      var id = chk.getAttribute('data-check'), base = baseById(id);
       setField(id,'status', chk.checked ? 'Done' : (base.status==='Done'?'Not Started':base.status));
       e.stopPropagation(); renderAllViews(); return;
+    }
+    var un = el.closest && el.closest('[data-unsched]');
+    if(un){
+      var uid = un.getAttribute('data-unsched'), ub = baseById(uid);
+      if(ub && kindOf(eff(ub))==='fixed') setField(uid,'parked',true); else setField(uid,'sched','');
+      e.stopPropagation(); renderAllViews(); toast('Back in To-Dos'); return;
+    }
+    var rs = el.closest && el.closest('[data-resetsched]');
+    if(rs){
+      Object.keys(state.over).forEach(function(id){
+        var o=state.over[id], b=baseById(id); if(!o||!b) return;
+        var t=eff(b);
+        if(o.sched && monthOf(o.sched)===state.month) delete o.sched;
+        if(kindOf(t)==='fixed' && (monthOf(t.date)===state.month)){ delete o.parked; delete o.date; delete o.end; }
+        if(!Object.keys(o).length) delete state.over[id];
+      });
+      saveStore(); renderAllViews(); toast('Schedule reset'); return;
     }
     var pill = el.closest && el.closest('[data-track]');
     if(pill){ var tid=pill.getAttribute('data-track'); if(state.tracks.has(tid)) state.tracks.delete(tid); else state.tracks.add(tid); renderAllViews(); return; }
@@ -1185,7 +1256,61 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
   });
   document.addEventListener('keydown', function(e){
     if(e.key==='Escape'){ closeDrawer(); closeModal(); }
-    if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('card')){ e.preventDefault(); openDrawer(e.target.getAttribute('data-open')); }
+    if((e.key==='Enter'||e.key===' ') && e.target.classList && (e.target.classList.contains('chip')||e.target.classList.contains('td'))){ e.preventDefault(); openDrawer(e.target.getAttribute('data-open')); }
+  });
+  /* drag a to-do onto a calendar day (or back onto the To-Do panel) */
+  var dragId = null, dragGrab = null;
+  function clearDrag(){
+    Array.prototype.forEach.call(document.querySelectorAll('.wk.hl'), function(n){ n.classList.remove('hl'); });
+    var tp=document.getElementById('todoPanel'); if(tp) tp.classList.remove('over');
+  }
+  function colAt(wk,e){ var r=wk.querySelector('.wk-grid').getBoundingClientRect(); return Math.max(0,Math.min(6,Math.floor((e.clientX-r.left)/r.width*7))); }
+  document.addEventListener('dragstart', function(e){
+    var el = e.target.closest && e.target.closest('[data-drag]'); if(!el) return;
+    dragId = el.getAttribute('data-drag'); e.dataTransfer.effectAllowed='move';
+    var gw = el.closest && el.closest('.wk'); dragGrab = gw ? addDays(gw.getAttribute('data-w'), colAt(gw,e)) : null;
+    try{ e.dataTransfer.setData('text/plain', dragId); }catch(x){}
+    el.classList.add('dragging');
+  });
+  document.addEventListener('dragend', function(){
+    dragId=null; dragGrab=null; clearDrag();
+    Array.prototype.forEach.call(document.querySelectorAll('.dragging'), function(n){ n.classList.remove('dragging'); });
+  });
+  document.addEventListener('dragover', function(e){
+    if(!dragId) return;
+    var wk = e.target.closest && e.target.closest('.wk'), tp = e.target.closest && e.target.closest('#todoPanel');
+    clearDrag();
+    if(wk){
+      var c=colAt(wk,e);
+      if(monthOf(addDays(wk.getAttribute('data-w'),c))===state.month){ e.preventDefault(); e.dataTransfer.dropEffect='move'; wk.style.setProperty('--col',c); wk.classList.add('hl'); }
+    } else if(tp){ e.preventDefault(); tp.classList.add('over'); }
+  });
+  function daysBetween(a,b){ return Math.round((pd(b)-pd(a))/864e5); }
+  document.addEventListener('drop', function(e){
+    if(!dragId) return;
+    var id=dragId, grab=dragGrab, base=baseById(id), wk = e.target.closest && e.target.closest('.wk'), tp = e.target.closest && e.target.closest('#todoPanel');
+    dragId=null; dragGrab=null; clearDrag();
+    if(!base) return;
+    var t=eff(base), fixed = kindOf(t)==='fixed';
+    if(wk){
+      var d=addDays(wk.getAttribute('data-w'),colAt(wk,e));
+      if(monthOf(d)!==state.month) return;
+      e.preventDefault();
+      if(fixed){
+        /* move the whole item (and any multi-day span) by the same offset */
+        var off = grab ? daysBetween(grab,d) : daysBetween(t.date,d);
+        var ns = grab ? addDays(t.date,off) : d, first = state.month+'-01';
+        if(ns<first){ off += daysBetween(ns,first); ns=first; }
+        var ne = (t.end && t.end>t.date) ? addDays(t.end,off) : '';
+        setField(id,'date',ns); setField(id,'end',ne); setField(id,'parked',false);
+        toast('Moved to '+fmt(ns));
+      } else { setField(id,'sched',d); toast('Scheduled for '+fmt(d)); }
+      renderAllViews();
+    } else if(tp){
+      e.preventDefault();
+      if(fixed){ if(t.parked) return; setField(id,'parked',true); } else setField(id,'sched','');
+      renderAllViews(); toast('Back in To-Dos');
+    }
   });
   document.getElementById('overlay').addEventListener('click', closeDrawer);
   document.getElementById('hideDone').addEventListener('change', function(e){ state.hideDone=e.target.checked; renderAllViews(); });
@@ -1196,10 +1321,12 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
     if(t.id==='f-date'){ if(t.value) setField(id,'date',t.value); }
     else if(t.id==='f-status') setField(id,'status',t.value);
     else if(t.id==='f-owner') setField(id,'owner',t.value);
-    else if(t.id==='f-tommy') setField(id,'tommy',t.checked);
+    else if(t.id==='f-kind') setField(id,'kind',t.value);
+    else if(t.id==='f-camp') setField(id,'campWeek',t.checked);
+    else if(t.id==='f-camplabel') setField(id,'campLabel',t.value.trim());
     else if(t.id==='f-notes') setField(id,'notes',t.value);
     else return;
-    renderAllViews(); if(t.id==='f-tommy'){ openDrawer(id,true); } toast('Saved');
+    renderAllViews(); if(t.id==='f-camp'||t.id==='f-camplabel'||t.id==='f-date'){ openDrawer(id,true); } toast('Saved');
   });
   drawer.addEventListener('input', function(e){ if(e.target.id==='f-notes' && state.openId){ setField(state.openId,'notes',e.target.value); renderFooter(); } });
   drawer.addEventListener('click', function(e){
@@ -1208,7 +1335,6 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
 
   function openModal(){ state.exportMode='summary'; renderExport(); document.getElementById('modal').classList.add('open'); }
   function closeModal(){ document.getElementById('modal').classList.remove('open'); }
-  document.getElementById('btnExport').addEventListener('click', openModal);
   document.getElementById('modalClose').addEventListener('click', closeModal);
   document.getElementById('modalBg').addEventListener('click', closeModal);
   document.getElementById('mtSummary').addEventListener('click', function(){state.exportMode='summary';renderExport();});
@@ -1218,13 +1344,6 @@ h1 em{font-style:italic;font-weight:800;background:linear-gradient(transparent 6
     var blob=new Blob([fullJson()],{type:'application/json'}), a=document.createElement('a');
     a.href=URL.createObjectURL(blob); a.download='beachsports-roadmap-updated.json'; document.body.appendChild(a); a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},500);
-  });
-  var armed=false, timer=null;
-  document.getElementById('btnReset').addEventListener('click', function(){
-    var b=this;
-    if(!armed){ armed=true; b.textContent='Click again to confirm'; timer=setTimeout(function(){armed=false;b.textContent='Reset my edits';},3000); return; }
-    clearTimeout(timer); armed=false; b.textContent='Reset my edits';
-    state.over={}; saveStore(); closeDrawer(); renderAllViews(); toast('All edits cleared');
   });
 
   renderAllViews();

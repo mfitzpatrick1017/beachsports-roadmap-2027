@@ -704,6 +704,11 @@ body:not(.jv) .jview{display:none}
       "color": "#FC5B53"
     },
     {
+      "id": "socialmedia",
+      "name": "Social Media",
+      "color": "#F7B2C4"
+    },
+    {
       "id": "reg",
       "name": "CAMPS RUNNING",
       "color": "#10B48A"
@@ -1433,7 +1438,9 @@ body:not(.jv) .jview{display:none}
   function openCount(id){ return all().filter(function(t){ return !t.trashed && t.status!=='Done' && t.track===id; }).length; }
   function renderHero(){
     var todayIso = iso(TODAY), JD = state.justDone || (state.justDone={});
-    var nxt = all().filter(function(t){return !t.trashed && t.date>=todayIso && (t.status!=='Done' || JD[t.id]);}).sort(sortFn).slice(0,5), h='';
+    var nxt = all().filter(function(t){return !t.trashed && t.date>=todayIso && (t.status!=='Done' || JD[t.id]);}).sort(sortFn), h='';
+    var wk=addDays(todayIso,7), base5=nxt.slice(0,5).map(function(t){return t.id;});
+    nxt = nxt.filter(function(t,i){ return i<5 || t.date<=wk || (t.custom && t.status!=='Done'); });
     var open = nxt.filter(function(t){return t.status!=='Done';}).length;
     document.getElementById('nuCount').textContent = open+' PRIORITY ITEM'+(open===1?'':'S');
     if(!nxt.length) h='<li class="note">All caught up.</li>';
@@ -1444,7 +1451,7 @@ body:not(.jv) .jview{display:none}
     document.getElementById('nextList').innerHTML = h;
     var q=document.getElementById('qaForm');
     if(!state.qaOpen){ q.innerHTML=''; return; }
-    var opts=TRACKS.filter(function(t){return used[t.id];}).map(function(t){return '<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>';}).join('');
+    var opts=TRACKS.map(function(t){return '<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>';}).join('');
     q.innerHTML='<div class="qa-form"><input type="text" id="qa-title" placeholder="What needs doing?" aria-label="Task name"><input type="date" id="qa-date" value="'+esc(todayIso)+'" aria-label="Date"><select id="qa-track" aria-label="Category">'+opts+'</select><button class="btn primary" data-qasave>Add task</button><button class="btn" data-qacancel>Cancel</button></div>';
     if(!state.qaFocused){ state.qaFocused=true; var ti=document.getElementById('qa-title'); if(ti) ti.focus(); }
   }
@@ -2161,8 +2168,8 @@ body:not(.jv) .jview{display:none}
 
   /* ===== Jots & Questions (simple) ===== */
   var JKEY='beachsports-jots-v2';
-  var JTAGS=[['partner','Partnerships & Community','Partnerships','#F6E7A1'],['events','Live Events & Expos','Live Events','#10B48A'],['email','Email & Local SEO','Email & SEO','#F37730'],['social','Organic Social','Social','#FC5B53'],['reg','Camps Running','Camps','#10B48A'],['paid','Paid Ads','Paid Ads','#F37730'],['general','General','General','#DCD4C0']];
-  function jTagInfo(id){ return JTAGS.filter(function(t){return t[0]===id;})[0]||JTAGS[6]; }
+  var JTAGS=[['partner','Partnerships & Community','Partnerships','#F6E7A1'],['events','Live Events & Expos','Live Events','#10B48A'],['email','Email & Local SEO','Email & SEO','#F37730'],['social','Organic Social','Social','#FC5B53'],['socialmedia','Social Media','Social Media','#F7B2C4'],['reg','Camps Running','Camps','#10B48A'],['paid','Paid Ads','Paid Ads','#F37730'],['general','General','General','#DCD4C0']];
+  function jTagInfo(id){ return JTAGS.filter(function(t){return t[0]===id;})[0]||JTAGS[JTAGS.length-1]; }
   var JSEED=[
     {id:'jq1',kind:'q',text:'Does Mickey’s want a shared Camp Fair booth with us, or their own table?',tag:'partner',done:false},
     {id:'jq2',kind:'q',text:'Which SBBC Surf Series contests are worth attending for content?',tag:'events',done:false},

@@ -1427,7 +1427,7 @@ body:not(.jv) .jview{display:none}
 
   var used = {}, seen = {};
   function refreshUsed(){
-    used = {}; baseList().forEach(function(t){ if(t.track) used[t.track]=true; });
+    used = {}; all().forEach(function(t){ if(t.track) used[t.track]=true; });
     Object.keys(used).forEach(function(k){ if(!seen[k]){ seen[k]=true; state.tracks.add(k); } });
   }
 
@@ -1619,6 +1619,7 @@ body:not(.jv) .jview{display:none}
       '<div class="scroll">'+
       '<div class="two"><div class="field"><label class="l" for="f-date">Target date</label><input type="date" id="f-date" value="'+esc(t.date)+'"></div>'+
       '<div class="field"><label class="l" for="f-status">Status</label><select id="f-status">'+statusOpts+'</select></div></div>'+endNote+
+      '<div class="field"><label class="l" for="f-track">Category</label><select id="f-track"><option value=""'+(t.track?'':' selected')+'>No category</option>'+TRACKS.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===t.track?' selected':'')+'>'+esc(x.name)+'</option>';}).join('')+'</select></div>'+
       '<div class="field"><label class="l" for="f-owner">Owner</label><input type="text" id="f-owner" value="'+esc(t.owner)+'"></div>'+
       '<div class="field"><label class="l" for="f-kind">Calendar placement</label><select id="f-kind"><option value="fixed"'+(kindOf(t)==='fixed'?' selected':'')+'>Fixed date (locked on the calendar)</option><option value="todo"'+(kindOf(t)==='todo'?' selected':'')+'>To-do (drag it onto a day)</option></select></div>'+
       linked+
@@ -1818,11 +1819,12 @@ body:not(.jv) .jview{display:none}
     else if(t.id==='f-status') setField(id,'status',t.value);
     else if(t.id==='f-owner') setField(id,'owner',t.value);
     else if(t.id==='f-kind') setField(id,'kind',t.value);
+    else if(t.id==='f-track') setField(id,'track',t.value);
     else if(t.id==='f-camp') setField(id,'campWeek',t.checked);
     else if(t.id==='f-camplabel') setField(id,'campLabel',t.value.trim());
     else if(t.id==='f-notes') setField(id,'notes',t.value);
     else return;
-    renderAllViews(); if(t.id==='f-camp'||t.id==='f-camplabel'||t.id==='f-date'){ openDrawer(id,true); } toast('Saved');
+    renderAllViews(); if(t.id==='f-camp'||t.id==='f-camplabel'||t.id==='f-date'||t.id==='f-track'){ openDrawer(id,true); } toast('Saved');
   });
   drawer.addEventListener('input', function(e){ if(e.target.id==='f-notes' && state.openId){ setField(state.openId,'notes',e.target.value); renderFooter(); } });
   drawer.addEventListener('click', function(e){

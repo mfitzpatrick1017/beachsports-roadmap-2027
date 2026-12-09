@@ -611,6 +611,8 @@ body:not(.jv) .jview{display:none}
 .jempty{font-size:13px;color:var(--muted);font-weight:600;padding:6px 2px}
 .jcard .jck{background:#fff}.jcard .jck.on{background:var(--tomato)}
 .td .tojots,.tojots-btn{border:0;background:none;font-size:11px;font-weight:800;color:#C0301A;cursor:pointer;text-decoration:underline;padding:0 0 0 6px}
+.trash.fin{margin-bottom:12px}.trash.fin .trash-h svg{color:#0B8A69}
+.trash-list li{flex-wrap:wrap;align-items:center}.trash-list .tt{flex:1 1 100%;white-space:normal;font-size:12.5px;font-weight:700}.trash-list .tm{margin-right:auto}
 </style>
 </head>
 <body>
@@ -1424,7 +1426,7 @@ body:not(.jv) .jview{display:none}
     Object.keys(used).forEach(function(k){ if(!seen[k]){ seen[k]=true; state.tracks.add(k); } });
   }
 
-  function visible(t){ if(t.trashed) return false; if(t.track && !state.tracks.has(t.track)) return false; if(state.hideDone && t.status==='Done') return false; return true; }
+  function visible(t){ if(t.trashed) return false; if(t.track && !state.tracks.has(t.track)) return false; if(t.status==='Done') return false; return true; }
   function all(){ return baseList().map(eff); }
   function sortFn(a,b){ if(a.date!==b.date) return a.date<b.date?-1:1; if(!!a.anchor!==!!b.anchor) return a.anchor?-1:1; return a.id<b.id?-1:1; }
 
@@ -1488,7 +1490,16 @@ body:not(.jv) .jview{display:none}
       if(rest>0) h+='<div class="more">+ '+rest+' more this month</div>';
       h += '</section>';
     });
-    return h+'</div>'+trashHTML(trashList(),'all');
+    return h+'</div>'+finHTML(finList())+trashHTML(trashList(),'all');
+  }
+  function finList(filterFn){ return all().filter(function(t){return t.status==='Done' && !t.trashed && (!filterFn||filterFn(t));}).sort(function(a,b){return a.date<b.date?-1:1;}); }
+  function finHTML(items){
+    var open=state.finOpen;
+    var h='<div class="trash fin'+(open?' open':'')+'" id="finBin" aria-label="Finished tasks"><button class="trash-h" data-fintoggle aria-expanded="'+open+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Finished Tasks</span><span class="n">('+items.length+')</span><span class="car">'+(open?'\u25BE':'\u25B8')+'</span></button>';
+    if(open){
+      h+='<ul class="trash-list">'+(items.length?items.map(function(t){return '<li><span class="tt" title="'+esc(t.title)+'">'+esc(t.title)+'</span><span class="tm">'+esc(fmt(t.date))+'</span><button class="lnk" data-unfinish="'+esc(t.id)+'">Put back</button></li>';}).join(''):'<li class="empty">Nothing finished yet. Check off a task and it lands here.</li>')+'</ul>';
+    } else if(!items.length){ h+='<div class="trash-hint">Checked-off tasks land here</div>'; }
+    return h+'</div>';
   }
   function trashList(filterFn){ return all().filter(function(t){return t.trashed && (!filterFn||filterFn(t));}).sort(sortFn); }
   function trashHTML(items,scope){
@@ -1530,7 +1541,7 @@ body:not(.jv) .jview{display:none}
     });
     var side = '<aside class="todo" id="todoPanel" aria-label="To-Dos"><div class="todo-h"><h3>To-Dos<span class="n">'+todos.length+'</span></h3><button class="lnk" data-resetsched>Reset schedule</button></div>'+
       '<p class="todo-sub">Drag a to-do onto a day to schedule it.</p><ul class="todo-list">'+
-      (todos.length ? todos.map(todoHTML).join('') : '<li class="todo-empty">Nothing left to schedule.</li>')+'</ul>'+trashHTML(trashList(function(t){return monthOf(t.date)===mo||(t.sched&&monthOf(t.sched)===mo);}),'month')+'</aside>';
+      (todos.length ? todos.map(todoHTML).join('') : '<li class="todo-empty">Nothing left to schedule.</li>')+'</ul>'+finHTML(finList(function(t){return monthOf(t.date)===mo||(t.sched&&monthOf(t.sched)===mo);}))+trashHTML(trashList(function(t){return monthOf(t.date)===mo||(t.sched&&monthOf(t.sched)===mo);}),'month')+'</aside>';
     var start=new Date(first); start.setDate(1-first.getDay());
     var cur=iso(start), weeks='';
     while(cur<=lastIso){
@@ -1696,6 +1707,9 @@ body:not(.jv) .jview{display:none}
     if(el.closest && el.closest('[data-toggleall]')){ state.showAllMonths=!state.showAllMonths; renderMain(); return; }
     var tg = el.closest && el.closest('[data-trashtoggle]');
     if(tg){ state.trashOpen=!state.trashOpen; renderMain(); return; }
+    if(el.closest && el.closest('[data-fintoggle]')){ state.finOpen=!state.finOpen; renderMain(); return; }
+    var uf = el.closest && el.closest('[data-unfinish]');
+    if(uf){ var ufid=uf.getAttribute('data-unfinish'), ub=baseById(ufid); if(ub){ setField(ufid,'status', ub.status==='Done'?'Not Started':ub.status); } e.stopPropagation(); renderAllViews(); toast('Put back on your list'); return; }
     var rt = el.closest && el.closest('[data-restore]');
     if(rt){ setField(rt.getAttribute('data-restore'),'trashed',false); e.stopPropagation(); renderAllViews(); toast('Restored'); return; }
     var tr1 = el.closest && el.closest('[data-trash]');
